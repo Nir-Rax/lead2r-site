@@ -1,0 +1,727 @@
+/* ==========================================================================
+   THEME 4: CANVAS STUDIO (Crisp Neo-Modern Emerald & Terracotta)
+   Palette: #F3F6F4 mineral sage, #FFFFFF surfaces, #0F5C56 emerald teal, #D96B43 terracotta
+   UX: Suez One expressive Israeli display headings, right-edge section progress rail,
+       split color-blocked hero, sticky pain-points intro, staggered service cards
+       opening an off-canvas LEFT slide-over drawer, horizontal snap-scroll deck
+   ========================================================================== */
+
+[data-theme="canvas"] {
+  --font-display: 'Suez One', Georgia, serif;
+  --font-body: 'Heebo', system-ui, sans-serif;
+
+  --bg-page: #f3f6f4;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #e6efeb;
+  --ink-primary: #0e2422;
+  --ink-secondary: #2e4b48;
+  --ink-muted: #56736f;
+  --accent: #d96b43;
+  --accent-hover: #c05832;
+  --accent-contrast: #ffffff;
+  --border-subtle: rgba(15, 92, 86, 0.2);
+}
+
+/* Right-edge Floating Section Progress Rail (wide desktop only) */
+@media (min-width: 1220px) {
+  [data-theme="canvas"] .section-rail {
+    position: fixed;
+    top: 50%;
+    right: 18px;
+    transform: translateY(-50%);
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 12px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #134e4a;
+    box-shadow: 0 10px 26px rgba(14, 36, 34, 0.1);
+  }
+
+  [data-theme="canvas"] .section-rail__item {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+  }
+
+  [data-theme="canvas"] .section-rail__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94b5b1;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  [data-theme="canvas"] .section-rail__item.is-active .section-rail__dot {
+    background: #d96b43;
+    transform: scale(1.35);
+  }
+
+  [data-theme="canvas"] .section-rail__label {
+    position: absolute;
+    right: calc(100% + 12px);
+    white-space: nowrap;
+    background: #0e2422;
+    color: #ffffff;
+    font-family: 'Heebo', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(6px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+  }
+
+  [data-theme="canvas"] .section-rail__item:hover .section-rail__label,
+  [data-theme="canvas"] .section-rail__item:focus-visible .section-rail__label {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  [data-theme="canvas"] .hero .container,
+  [data-theme="canvas"] .section .container {
+    padding-right: 48px;
+  }
+}
+
+/* Header */
+[data-theme="canvas"] .site-header {
+  background: rgba(243, 246, 244, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid #134e4a;
+}
+
+[data-theme="canvas"] .site-nav__link {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 600;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .site-nav__link:hover,
+[data-theme="canvas"] .site-nav__link.is-active {
+  color: #0f5c56;
+}
+
+[data-theme="canvas"] .header-cta {
+  background: #0f5c56;
+  color: #ffffff;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  border: 1.5px solid #0e2422;
+  box-shadow: 3px 3px 0 #0e2422;
+}
+
+[data-theme="canvas"] .header-cta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #0e2422;
+}
+
+[data-theme="canvas"] .mobile-menu-toggle {
+  color: #0e2422;
+  border: 1.5px solid #134e4a;
+  background: #ffffff;
+}
+
+/* Bold Color-Blocked Asymmetric Hero */
+[data-theme="canvas"] .hero {
+  background: linear-gradient(to left, #0f5c56 0%, #0f5c56 54%, #f3f6f4 54%, #f3f6f4 100%);
+  padding-block: clamp(3rem, 5.5vw, 5rem);
+  border-bottom: 1.5px solid #134e4a;
+}
+
+[data-theme="canvas"] .logo-plate--hero {
+  background: #ffffff;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1.5px solid #0e2422;
+  box-shadow: 4px 4px 0 rgba(14, 36, 34, 0.25);
+  margin-bottom: 1.6rem;
+}
+
+[data-theme="canvas"] .hero__logo {
+  height: 58px;
+  width: auto;
+}
+
+[data-theme="canvas"] .hero__title {
+  font-weight: 400;
+  color: #ffffff;
+  font-size: clamp(2.15rem, 1.45rem + 2.5vw, 3.45rem);
+  line-height: 1.18;
+}
+
+[data-theme="canvas"] .hero__subtitle {
+  color: rgba(243, 246, 244, 0.92);
+  font-weight: 500;
+  max-width: 510px;
+}
+
+[data-theme="canvas"] .hero__cta {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  border: 1.5px solid #0e2422;
+  box-shadow: 4px 4px 0 #0e2422;
+}
+
+[data-theme="canvas"] .hero__cta:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #0e2422;
+}
+
+[data-theme="canvas"] .hero__portrait-frame {
+  border-radius: 24px;
+  border: 2px solid #0e2422;
+  box-shadow: 10px 10px 0 #d96b43;
+  background: #ffffff;
+}
+
+/* Section 2: Sticky Right Intro + Scrolling Cards */
+[data-theme="canvas"] .section--why {
+  background: #f3f6f4;
+}
+
+[data-theme="canvas"] .why__questions-col {
+  position: sticky;
+  top: 96px;
+}
+
+[data-theme="canvas"] .why__title {
+  font-weight: 400;
+  color: #0f5c56;
+}
+
+[data-theme="canvas"] .question-item {
+  background: #ffffff;
+  border: 1.5px solid #134e4a;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  box-shadow: 4px 4px 0 rgba(15, 92, 86, 0.14);
+}
+
+[data-theme="canvas"] .question-item__marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #d96b43;
+  color: #ffffff;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+[data-theme="canvas"] .why__narrative-col {
+  background: #ffffff;
+  border: 1.5px solid #134e4a;
+  border-radius: 22px;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  box-shadow: 6px 6px 0 #0f5c56;
+}
+
+[data-theme="canvas"] .why__subhead {
+  font-family: 'Suez One', serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 1.25rem + 1vw, 2.15rem);
+  color: #d96b43;
+}
+
+[data-theme="canvas"] .why__lead {
+  font-weight: 700;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .why__takeaway {
+  background: #0f5c56;
+  color: #ffffff;
+  padding: 1.35rem 1.6rem;
+  border-radius: 16px;
+}
+
+[data-theme="canvas"] .why__takeaway-text {
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* Section 3: Plan & Outcomes */
+[data-theme="canvas"] .section--plan {
+  background: #ffffff;
+  border-top: 1.5px solid #134e4a;
+}
+
+[data-theme="canvas"] .plan__title {
+  font-weight: 400;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .plan-card {
+  background: #f3f6f4;
+  border: 1.5px solid #134e4a;
+  border-radius: 18px;
+  padding: 1.6rem 1.35rem;
+  box-shadow: 4px 4px 0 #0f5c56;
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
+}
+
+[data-theme="canvas"] .plan-card:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 6px 7px 0 #d96b43;
+}
+
+[data-theme="canvas"] .plan-card__step {
+  font-family: 'Suez One', serif;
+  color: #d96b43;
+  font-size: 1.3rem;
+}
+
+[data-theme="canvas"] .plan-card__icon {
+  color: #0f5c56;
+}
+
+[data-theme="canvas"] .plan-card__text {
+  font-family: 'Heebo', sans-serif;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .outcomes-band {
+  background: #0f5c56;
+  color: #ffffff;
+}
+
+[data-theme="canvas"] .outcomes-band__title {
+  font-weight: 400;
+}
+
+[data-theme="canvas"] .outcome-item {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+
+[data-theme="canvas"] .outcome-item__check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #d96b43;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+/* Section 4: About */
+[data-theme="canvas"] .section--about {
+  background: #f3f6f4;
+}
+
+[data-theme="canvas"] .about__title {
+  font-weight: 400;
+  color: #0f5c56;
+}
+
+[data-theme="canvas"] .about__quote {
+  background: #ffffff;
+  border: 1.5px solid #134e4a;
+  border-inline-start: 6px solid #d96b43;
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+  font-weight: 600;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .about__figure {
+  border-radius: 22px;
+  border: 2px solid #0e2422;
+  box-shadow: 10px 10px 0 #0f5c56;
+}
+
+[data-theme="canvas"] .about__cta-link {
+  background: #d96b43;
+  color: #ffffff;
+  font-family: 'Heebo', sans-serif;
+  border: 1.5px solid #0e2422;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 #0e2422;
+}
+
+[data-theme="canvas"] .about__cta-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #0e2422;
+}
+
+/* Section 5: Target Audience */
+[data-theme="canvas"] .section--audience {
+  background: #e6efeb;
+  border-block: 1.5px solid #134e4a;
+}
+
+[data-theme="canvas"] .audience__title {
+  font-weight: 400;
+  color: #0e2422;
+  text-align: center;
+}
+
+[data-theme="canvas"] .audience-card {
+  background: #ffffff;
+  border: 1.5px solid #134e4a;
+  border-radius: 16px;
+  padding: 1.4rem 1.6rem;
+}
+
+[data-theme="canvas"] .audience-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0f5c56;
+  color: #f3f6f4;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Section 6: Services — Staggered Cards -> Off-Canvas Side Drawer */
+[data-theme="canvas"] .section--services {
+  background: #ffffff;
+}
+
+[data-theme="canvas"] .services__title {
+  font-weight: 400;
+  color: #0f5c56;
+}
+
+[data-theme="canvas"] .services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 861px) {
+  [data-theme="canvas"] .service-card:nth-child(even) {
+    transform: translateY(2rem);
+  }
+}
+
+[data-theme="canvas"] .service-card {
+  background: #f3f6f4;
+  border: 1.5px solid #134e4a;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 #0f5c56;
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+
+[data-theme="canvas"] .service-card:hover {
+  box-shadow: 8px 8px 0 #d96b43;
+}
+
+[data-theme="canvas"] .service-card__body {
+  padding: 1.55rem;
+}
+
+[data-theme="canvas"] .service-card__index {
+  display: inline-block;
+  font-family: 'Suez One', serif;
+  font-size: 1.25rem;
+  color: #d96b43;
+  margin-bottom: 0.35rem;
+}
+
+[data-theme="canvas"] .service-card__title {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 800;
+  font-size: 1.24rem;
+  line-height: 1.35;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .service-card__subtitle {
+  margin-top: 0.6rem;
+  color: #2e4b48;
+  font-size: 0.96rem;
+}
+
+[data-theme="canvas"] .service-card__action {
+  margin-top: 1.25rem;
+}
+
+[data-theme="canvas"] .service-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  background: #0f5c56;
+  color: #ffffff;
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.5px solid #0e2422;
+}
+
+[data-theme="canvas"] .service-card__btn:hover {
+  background: #d96b43;
+}
+
+/* Convert Service Overlay into an Off-Canvas LEFT Slide-Over Drawer in Canvas! */
+[data-theme="canvas"] .service-overlay {
+  display: block;
+  padding: 0;
+}
+
+[data-theme="canvas"] .service-overlay__dialog {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(100vw, 520px);
+  max-height: 100vh;
+  border-radius: 0 24px 24px 0;
+  border-right: 2px solid #0e2422;
+  transform: translateX(-100%);
+  box-shadow: 20px 0 60px rgba(14, 36, 34, 0.25);
+}
+
+[data-theme="canvas"] .service-overlay.is-open .service-overlay__dialog {
+  transform: translateX(0);
+}
+
+/* Section 7: Benefits */
+[data-theme="canvas"] .section--benefits {
+  background: #f3f6f4;
+  border-top: 1.5px solid #134e4a;
+  padding-top: clamp(5rem, 8vw, 7rem);
+}
+
+[data-theme="canvas"] .benefits__title {
+  font-weight: 400;
+  color: #0e2422;
+  text-align: center;
+}
+
+[data-theme="canvas"] .benefit-card {
+  background: #ffffff;
+  border: 1.5px solid #134e4a;
+  border-radius: 18px;
+  padding: 1.6rem 1.35rem;
+}
+
+[data-theme="canvas"] .benefit-card__num {
+  display: block;
+  font-family: 'Suez One', serif;
+  font-size: 1.75rem;
+  color: #d96b43;
+  margin-bottom: 0.45rem;
+}
+
+[data-theme="canvas"] .benefit-card__text {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .benefits-cta__headline {
+  font-weight: 400;
+  color: #0f5c56;
+}
+
+[data-theme="canvas"] .benefits-cta__btn {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  border: 1.5px solid #0e2422;
+  box-shadow: 4px 4px 0 #0e2422;
+}
+
+/* Section 8: Testimonials — Horizontal Multi-Card Snap-Scroll Deck! */
+[data-theme="canvas"] .section--testimonials {
+  background: #0f5c56;
+  color: #ffffff;
+}
+
+[data-theme="canvas"] .testimonials__title {
+  font-weight: 400;
+  color: #ffffff;
+}
+
+[data-theme="canvas"] .circle-nav-btn {
+  background: #ffffff;
+  color: #0e2422;
+  border: 1.5px solid #0e2422;
+}
+
+[data-theme="canvas"] .circle-nav-btn:hover {
+  background: #d96b43;
+  color: #ffffff;
+}
+
+[data-theme="canvas"] .testimonials__counter {
+  color: #ffffff;
+  font-family: 'Heebo', sans-serif;
+}
+
+[data-theme="canvas"] .snap-deck {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1.25rem;
+  scrollbar-color: #d96b43 rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="canvas"] .snap-card {
+  flex: 0 0 min(86%, 430px);
+  scroll-snap-align: start;
+  background: #ffffff;
+  color: #0e2422;
+  border: 1.5px solid #0e2422;
+  border-radius: 20px;
+  padding: 1.65rem;
+  box-shadow: 5px 5px 0 rgba(14, 36, 34, 0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+[data-theme="canvas"] .snap-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+[data-theme="canvas"] .snap-card__title {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #0f5c56;
+  line-height: 1.35;
+}
+
+[data-theme="canvas"] .snap-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  font-size: 0.97rem;
+  line-height: 1.68;
+  color: #1e3533;
+}
+
+[data-theme="canvas"] .snap-card__sig {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #d96b43;
+}
+
+[data-theme="canvas"] .t-dot {
+  background: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="canvas"] .t-dot.is-active {
+  width: 26px;
+  background: #d96b43;
+}
+
+[data-theme="canvas"] .client-logos-rail {
+  display: none;
+}
+
+/* Section 9: Two-Tone Studio Footer */
+[data-theme="canvas"] .site-footer {
+  background: #f3f6f4;
+  color: #0e2422;
+  border-top: 1.5px solid #134e4a;
+}
+
+[data-theme="canvas"] .footer-contact-link__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #0f5c56;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="canvas"] .social-btn {
+  background: #ffffff;
+  color: #0e2422;
+  border: 1.5px solid #134e4a;
+}
+
+[data-theme="canvas"] .social-btn:hover {
+  background: #d96b43;
+  color: #ffffff;
+  border-color: #0e2422;
+}
+
+[data-theme="canvas"] .footer-form-card {
+  background: #0f5c56;
+  color: #ffffff;
+  border: 1.5px solid #0e2422;
+  border-radius: 24px;
+  padding: clamp(1.8rem, 3.8vw, 2.75rem);
+  box-shadow: 8px 8px 0 #d96b43;
+}
+
+[data-theme="canvas"] .footer-form-card__title {
+  font-weight: 400;
+}
+
+[data-theme="canvas"] .form-label {
+  font-family: 'Heebo', sans-serif;
+}
+
+[data-theme="canvas"] .form-input {
+  background: #ffffff;
+  border: 1.5px solid #0e2422;
+  border-radius: 14px;
+  color: #0e2422;
+}
+
+[data-theme="canvas"] .form-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(217, 107, 67, 0.35);
+}
+
+[data-theme="canvas"] .form-submit-btn {
+  font-family: 'Heebo', sans-serif;
+  font-weight: 700;
+  border: 1.5px solid #0e2422;
+  box-shadow: 4px 4px 0 #0e2422;
+}
+
+[data-theme="canvas"] .form-success {
+  background: #ffffff;
+  color: #0e2422;
+  border: 1.5px solid #0e2422;
+}
+
+[data-theme="canvas"] .btn--handoff {
+  background: #0f5c56;
+  color: #ffffff;
+}
+
+[data-theme="canvas"] .btn--handoff-outline {
+  border: 1.5px solid #0f5c56;
+  color: #0f5c56;
+}
+
+@media (max-width: 860px) {
+  [data-theme="canvas"] .hero {
+    background: #0f5c56;
+  }
+
+  [data-theme="canvas"] .why__questions-col {
+    position: static;
+  }
+
+  [data-theme="canvas"] .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
