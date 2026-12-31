@@ -1,0 +1,643 @@
+/* ==========================================================================
+   THEME 1: SAPPHIRE EXECUTIVE (Flagship Royal Consultancy)
+   Palette: #F8FAFC alabaster, #FFFFFF crisp cards, #0F172A ink, #1D4ED8 sapphire
+   UX: Frosted sticky nav, arched portrait hero, 2x2 photo cards -> centered modal,
+       spotlight testimonial carousel + 12-client logo jump rail
+   ========================================================================== */
+
+[data-theme="sapphire"] {
+  --font-display: 'Heebo', system-ui, sans-serif;
+  --font-body: 'Assistant', system-ui, sans-serif;
+
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eff6ff;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-contrast: #ffffff;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+}
+
+/* Header */
+[data-theme="sapphire"] .site-header {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="sapphire"] .site-header.is-scrolled {
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+}
+
+[data-theme="sapphire"] .site-nav__link {
+  color: #334155;
+}
+
+[data-theme="sapphire"] .site-nav__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: #1d4ed8;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s var(--ease-out);
+}
+
+[data-theme="sapphire"] .site-nav__link:hover,
+[data-theme="sapphire"] .site-nav__link.is-active {
+  color: #1d4ed8;
+}
+
+[data-theme="sapphire"] .site-nav__link:hover::after,
+[data-theme="sapphire"] .site-nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+[data-theme="sapphire"] .header-cta {
+  background: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.22);
+}
+
+[data-theme="sapphire"] .header-cta:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+}
+
+[data-theme="sapphire"] .mobile-menu-toggle {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+
+/* Hero */
+[data-theme="sapphire"] .hero {
+  background: radial-gradient(circle at 82% 20%, rgba(219, 234, 254, 0.72), transparent 46%),
+              linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  padding-block: clamp(3rem, 5.5vw, 5.2rem);
+}
+
+[data-theme="sapphire"] .hero__logo-wrap {
+  margin-bottom: 1.4rem;
+}
+
+[data-theme="sapphire"] .hero__logo {
+  height: 76px;
+  width: auto;
+}
+
+[data-theme="sapphire"] .hero__title {
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .hero__subtitle {
+  color: #334155;
+  max-width: 540px;
+}
+
+[data-theme="sapphire"] .hero__portrait-frame {
+  border-radius: 220px 220px 28px 28px;
+  box-shadow: 0 28px 65px rgba(15, 23, 42, 0.16);
+  border: 6px solid #ffffff;
+  background: #e2e8f0;
+}
+
+/* Section 2: Why */
+[data-theme="sapphire"] .section--why {
+  background: #ffffff;
+}
+
+[data-theme="sapphire"] .why__title {
+  color: #1d4ed8;
+}
+
+[data-theme="sapphire"] .question-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  transition: transform 0.22s var(--ease-out), border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+[data-theme="sapphire"] .question-item:hover {
+  transform: translateX(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
+}
+
+[data-theme="sapphire"] .question-item__marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+[data-theme="sapphire"] .question-item__text {
+  color: #1e293b;
+  font-size: 1.06rem;
+}
+
+[data-theme="sapphire"] .why__subhead {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.55rem, 1.25rem + 1vw, 2.15rem);
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .why__lead {
+  font-weight: 700;
+  color: #0f172a;
+  font-size: 1.12rem;
+}
+
+[data-theme="sapphire"] .why__prose {
+  color: #334155;
+}
+
+[data-theme="sapphire"] .why__takeaway {
+  padding: 1.35rem 1.6rem;
+  border-radius: 16px;
+  background: #eff6ff;
+  border-inline-start: 4px solid #1d4ed8;
+}
+
+[data-theme="sapphire"] .why__takeaway-text {
+  color: #1e3a8a;
+}
+
+/* Section 3: Plan & Outcomes */
+[data-theme="sapphire"] .section--plan {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+[data-theme="sapphire"] .plan__backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(30, 58, 138, 0.86) 100%),
+                    url('../assets/images/mountains.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.92;
+}
+
+[data-theme="sapphire"] .plan__title {
+  color: #ffffff;
+  text-align: center;
+}
+
+[data-theme="sapphire"] .plan-card {
+  background: rgba(255, 255, 255, 0.98);
+  color: #0f172a;
+  border-radius: 18px;
+  padding: 1.7rem 1.45rem;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.22);
+  transition: transform 0.28s var(--ease-out);
+}
+
+[data-theme="sapphire"] .plan-card:hover {
+  transform: translateY(-6px);
+}
+
+[data-theme="sapphire"] .plan-card__step {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+[data-theme="sapphire"] .plan-card__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="sapphire"] .outcomes-band {
+  background: rgba(15, 23, 42, 0.42);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="sapphire"] .outcome-item {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 1.05rem 1.25rem;
+}
+
+[data-theme="sapphire"] .outcome-item__check {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #38bdf8;
+  color: #0f172a;
+  display: grid;
+  place-items: center;
+}
+
+/* Section 4: About */
+[data-theme="sapphire"] .section--about {
+  background: #ffffff;
+}
+
+[data-theme="sapphire"] .about__title {
+  color: #1d4ed8;
+}
+
+[data-theme="sapphire"] .about__intro {
+  font-size: 1.12rem;
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .about__prose {
+  color: #334155;
+}
+
+[data-theme="sapphire"] .about__quote {
+  padding: 1.2rem 1.45rem;
+  border-radius: 14px;
+  background: #f8fafc;
+  border-inline-start: 4px solid #1d4ed8;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+[data-theme="sapphire"] .about__figure {
+  border-radius: 24px;
+  box-shadow: 0 24px 55px rgba(15, 23, 42, 0.12);
+  border: 1px solid #e2e8f0;
+}
+
+[data-theme="sapphire"] .about__cta-link {
+  border-radius: 18px;
+  background: linear-gradient(125deg, #1d4ed8 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(29, 78, 216, 0.25);
+}
+
+[data-theme="sapphire"] .about__cta-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 46px rgba(29, 78, 216, 0.32);
+}
+
+/* Section 5: Target Audience */
+[data-theme="sapphire"] .section--audience {
+  background: #0f2957;
+  color: #ffffff;
+}
+
+[data-theme="sapphire"] .audience__title {
+  color: #ffffff;
+  text-align: center;
+}
+
+[data-theme="sapphire"] .audience-card {
+  padding: 1.45rem 1.6rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.2s ease, transform 0.22s var(--ease-out);
+}
+
+[data-theme="sapphire"] .audience-card:hover {
+  background: rgba(255, 255, 255, 0.14);
+  transform: translateY(-3px);
+}
+
+[data-theme="sapphire"] .audience-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Section 6: Services (2x2 Cards -> Centered Modal) */
+[data-theme="sapphire"] .section--services {
+  background: #f1f5f9;
+}
+
+[data-theme="sapphire"] .services__title {
+  color: #0f172a;
+  text-align: center;
+}
+
+[data-theme="sapphire"] .services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+[data-theme="sapphire"] .service-card {
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s var(--ease-out);
+}
+
+[data-theme="sapphire"] .service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.11);
+}
+
+[data-theme="sapphire"] .service-card__body {
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+[data-theme="sapphire"] .service-card__index {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: #1d4ed8;
+  margin-bottom: 0.45rem;
+}
+
+[data-theme="sapphire"] .service-card__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.24rem;
+  line-height: 1.38;
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .service-card__subtitle {
+  margin-top: 0.65rem;
+  font-size: 0.96rem;
+  color: #475569;
+  line-height: 1.55;
+}
+
+[data-theme="sapphire"] .service-card__action {
+  margin-top: auto;
+  padding-top: 1.35rem;
+}
+
+[data-theme="sapphire"] .service-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+[data-theme="sapphire"] .service-card__btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+/* Section 7: Benefits */
+[data-theme="sapphire"] .section--benefits {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+[data-theme="sapphire"] .benefits__backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(29, 78, 216, 0.78) 0%, rgba(15, 23, 42, 0.85) 100%),
+                    url('../assets/images/mountains.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+[data-theme="sapphire"] .benefits__title {
+  color: #ffffff;
+  text-align: center;
+}
+
+[data-theme="sapphire"] .benefit-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: 1.6rem 1.35rem;
+  backdrop-filter: blur(6px);
+}
+
+[data-theme="sapphire"] .benefit-card__num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: #7dd3fc;
+  margin-bottom: 0.55rem;
+}
+
+[data-theme="sapphire"] .benefit-card__text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+[data-theme="sapphire"] .benefits-cta__btn {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.3);
+}
+
+[data-theme="sapphire"] .benefits-cta__btn:hover {
+  background: #7dd3fc;
+}
+
+/* Section 8: Testimonials (Spotlight Carousel + Logo Rail) */
+[data-theme="sapphire"] .section--testimonials {
+  background: #ffffff;
+}
+
+[data-theme="sapphire"] .testimonials__title {
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .circle-nav-btn {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+
+[data-theme="sapphire"] .circle-nav-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+[data-theme="sapphire"] .testimonial-spotlight {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 24px;
+  padding: clamp(1.85rem, 4vw, 3.2rem);
+  max-width: 920px;
+  margin-inline: auto;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="sapphire"] .testimonial-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+[data-theme="sapphire"] .testimonial-card__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.12rem, 1rem + 0.4vw, 1.38rem);
+  color: #1d4ed8;
+}
+
+[data-theme="sapphire"] .testimonial-card__quote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: #1e293b;
+  font-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.14rem);
+  line-height: 1.82;
+}
+
+[data-theme="sapphire"] .testimonial-card__sig {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .t-dot {
+  background: #cbd5e1;
+}
+
+[data-theme="sapphire"] .t-dot.is-active {
+  width: 26px;
+  background: #1d4ed8;
+}
+
+[data-theme="sapphire"] .client-logo-btn {
+  border-color: #e2e8f0;
+}
+
+[data-theme="sapphire"] .client-logo-btn.is-active,
+[data-theme="sapphire"] .client-logo-btn:hover {
+  border-color: #1d4ed8;
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.14);
+}
+
+/* Section 9: Footer */
+[data-theme="sapphire"] .site-footer {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+[data-theme="sapphire"] .site-footer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(155deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 58, 138, 0.82) 100%),
+                    url('../assets/images/mountains.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+[data-theme="sapphire"] .logo-plate--footer {
+  background: #ffffff;
+  padding: 14px 22px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="sapphire"] .footer-info__heading {
+  color: #ffffff;
+}
+
+[data-theme="sapphire"] .footer-contact-link__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #7dd3fc;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="sapphire"] .social-btn {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="sapphire"] .social-btn:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+}
+
+[data-theme="sapphire"] .footer-form-card {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 24px;
+  padding: clamp(1.8rem, 3.8vw, 2.75rem);
+  box-shadow: 0 28px 65px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme="sapphire"] .form-input {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  color: #0f172a;
+}
+
+[data-theme="sapphire"] .form-input:focus {
+  outline: none;
+  border-color: #1d4ed8;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+}
+
+[data-theme="sapphire"] .form-success {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+}
+
+[data-theme="sapphire"] .btn--handoff {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+[data-theme="sapphire"] .btn--handoff-outline {
+  border: 1.5px solid #1d4ed8;
+  color: #1d4ed8;
+}
+
+@media (max-width: 720px) {
+  [data-theme="sapphire"] .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,768 @@
+/* ==========================================================================
+   THEME 3: OBSIDIAN EXECUTIVE (High-Authority Dark Charcoal & Champagne Gold)
+   Palette: #0C1017 obsidian, #141B26 / #1B2433 slate surfaces, #D4A853 champagne gold
+   UX: Detached floating smoked-glass pill header, connected 4-step RTL roadmap,
+       tabbed master-detail split service stage, dark executive testimonial stage
+   (Zero purple/violet, zero neon glows)
+   ========================================================================== */
+
+[data-theme="obsidian"] {
+  --font-display: 'Rubik', system-ui, sans-serif;
+  --font-body: 'Assistant', system-ui, sans-serif;
+
+  --bg-page: #0c1017;
+  --bg-surface: #141b26;
+  --bg-surface-alt: #1b2433;
+  --ink-primary: #f1f5f9;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --accent: #d4a853;
+  --accent-hover: #e2bc71;
+  --accent-contrast: #0c1017;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+/* Detached Floating Smoked-Glass Pill Header */
+[data-theme="obsidian"] .site-header {
+  position: sticky;
+  top: 12px;
+  background: transparent;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+[data-theme="obsidian"] .site-header__inner {
+  width: min(100%, 960px);
+  min-height: 62px;
+  padding: 6px 14px 6px 18px;
+  border-radius: 999px;
+  background: rgba(20, 27, 38, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="obsidian"] .logo-plate--header {
+  background: #f8fafc;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+[data-theme="obsidian"] .site-brand__logo {
+  height: 32px;
+}
+
+[data-theme="obsidian"] .site-nav__link {
+  color: #cbd5e1;
+}
+
+[data-theme="obsidian"] .site-nav__link:hover,
+[data-theme="obsidian"] .site-nav__link.is-active {
+  color: #d4a853;
+}
+
+[data-theme="obsidian"] .header-cta {
+  background: #d4a853;
+  color: #0c1017;
+}
+
+[data-theme="obsidian"] .header-cta:hover {
+  background: #e2bc71;
+  transform: translateY(-1px);
+}
+
+[data-theme="obsidian"] .mobile-menu-toggle {
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="obsidian"] .logo-plate--drawer {
+  background: #f8fafc;
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+/* Hero */
+[data-theme="obsidian"] .hero {
+  background: #0c1017;
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+[data-theme="obsidian"] .hero__bg-layer {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(12, 16, 23, 0.72) 0%, rgba(12, 16, 23, 0.96) 100%),
+                    url('../assets/images/mountains.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) brightness(0.55);
+}
+
+[data-theme="obsidian"] .logo-plate--hero {
+  background: rgba(248, 250, 252, 0.96);
+  padding: 10px 18px;
+  border-radius: 14px;
+  margin-bottom: 1.5rem;
+}
+
+[data-theme="obsidian"] .hero__logo {
+  height: 58px;
+  width: auto;
+}
+
+[data-theme="obsidian"] .hero__title {
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .hero__subtitle {
+  color: #cbd5e1;
+  max-width: 540px;
+}
+
+[data-theme="obsidian"] .hero__portrait-frame {
+  border-radius: 20px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.58);
+  background: #141b26;
+}
+
+/* Section 2: Why */
+[data-theme="obsidian"] .section--why {
+  background: #101620;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="obsidian"] .why__title {
+  color: #f1f5f9;
+}
+
+[data-theme="obsidian"] .question-item {
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.05rem 1.25rem;
+}
+
+[data-theme="obsidian"] .question-item__marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 168, 83, 0.55);
+  color: #d4a853;
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+[data-theme="obsidian"] .question-item__text {
+  color: #e2e8f0;
+}
+
+[data-theme="obsidian"] .why__subhead {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.25rem + 1vw, 2.1rem);
+  color: #d4a853;
+}
+
+[data-theme="obsidian"] .why__lead {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.14rem;
+}
+
+[data-theme="obsidian"] .why__prose {
+  color: #cbd5e1;
+}
+
+[data-theme="obsidian"] .why__takeaway {
+  padding: 1.35rem 1.6rem;
+  border-radius: 14px;
+  background: #1b2433;
+  border-inline-start: 3px solid #d4a853;
+}
+
+[data-theme="obsidian"] .why__takeaway-text {
+  color: #f8fafc;
+}
+
+/* Section 3: Plan — Connected RTL Executive Roadmap Track */
+[data-theme="obsidian"] .section--plan {
+  background: #0c1017;
+}
+
+[data-theme="obsidian"] .plan__title {
+  color: #ffffff;
+  text-align: center;
+}
+
+[data-theme="obsidian"] .plan-grid {
+  position: relative;
+}
+
+@media (min-width: 1025px) {
+  [data-theme="obsidian"] .plan-grid::before {
+    content: "";
+    position: absolute;
+    top: 39px;
+    inset-inline: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 168, 83, 0.15), rgba(212, 168, 83, 0.55), rgba(212, 168, 83, 0.15));
+    z-index: 0;
+  }
+}
+
+[data-theme="obsidian"] .plan-card {
+  position: relative;
+  z-index: 1;
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.65rem 1.35rem;
+  transition: border-color 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+[data-theme="obsidian"] .plan-card:hover {
+  border-color: rgba(212, 168, 83, 0.5);
+  transform: translateY(-4px);
+}
+
+[data-theme="obsidian"] .plan-card__step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0c1017;
+  border: 1.5px solid #d4a853;
+  color: #d4a853;
+  font-family: var(--font-display);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="obsidian"] .plan-card__icon {
+  color: #94a3b8;
+}
+
+[data-theme="obsidian"] .plan-card__text {
+  color: #f1f5f9;
+}
+
+[data-theme="obsidian"] .outcomes-band {
+  background: #141b26;
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="obsidian"] .outcome-item {
+  background: #0c1017;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 1.05rem 1.25rem;
+}
+
+[data-theme="obsidian"] .outcome-item__check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(212, 168, 83, 0.16);
+  color: #d4a853;
+  display: grid;
+  place-items: center;
+}
+
+/* Section 4: About */
+[data-theme="obsidian"] .section--about {
+  background: #101620;
+}
+
+[data-theme="obsidian"] .about__title {
+  color: #d4a853;
+}
+
+[data-theme="obsidian"] .about__intro {
+  color: #ffffff;
+  font-size: 1.12rem;
+}
+
+[data-theme="obsidian"] .about__prose {
+  color: #cbd5e1;
+}
+
+[data-theme="obsidian"] .about__quote {
+  padding: 1.25rem 1.45rem;
+  background: #141b26;
+  border-inline-start: 3px solid #d4a853;
+  border-radius: 12px;
+  color: #f8fafc;
+}
+
+[data-theme="obsidian"] .about__figure {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="obsidian"] .about__cta-link {
+  border-radius: 14px;
+  background: #d4a853;
+  color: #0c1017;
+}
+
+[data-theme="obsidian"] .about__cta-link:hover {
+  background: #e2bc71;
+}
+
+/* Section 5: Target Audience */
+[data-theme="obsidian"] .section--audience {
+  background: #0c1017;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="obsidian"] .audience__title {
+  text-align: center;
+  color: #f8fafc;
+}
+
+[data-theme="obsidian"] .audience-card {
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 1.45rem 1.65rem;
+}
+
+[data-theme="obsidian"] .audience-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(212, 168, 83, 0.14);
+  color: #d4a853;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Section 6: Services — Interactive Tabbed Master-Detail Split Stage! */
+[data-theme="obsidian"] .section--services {
+  background: #101620;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="obsidian"] .services__title {
+  color: #f8fafc;
+}
+
+[data-theme="obsidian"] .services-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+[data-theme="obsidian"] .services-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+[data-theme="obsidian"] .service-card {
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.3rem 1.4rem;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s var(--ease-out);
+}
+
+[data-theme="obsidian"] .service-card__media {
+  display: none;
+}
+
+[data-theme="obsidian"] .service-card__index {
+  color: #d4a853;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.86rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+[data-theme="obsidian"] .service-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.08rem;
+  line-height: 1.4;
+  color: #e2e8f0;
+}
+
+[data-theme="obsidian"] .service-card__subtitle {
+  display: none;
+}
+
+[data-theme="obsidian"] .service-card__action {
+  margin-top: 0.8rem;
+}
+
+[data-theme="obsidian"] .service-card__btn {
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+[data-theme="obsidian"] .service-card.is-stage-active,
+[data-theme="obsidian"] .service-card:hover {
+  background: #1b2433;
+  border-color: rgba(212, 168, 83, 0.6);
+}
+
+[data-theme="obsidian"] .service-card.is-stage-active .service-card__title {
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .service-card.is-stage-active .service-card__btn {
+  color: #d4a853;
+}
+
+/* Split Stage Panel */
+[data-theme="obsidian"] .service-stage {
+  display: block;
+  position: sticky;
+  top: 96px;
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="obsidian"] .service-stage__media {
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+}
+
+[data-theme="obsidian"] .service-stage__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-theme="obsidian"] .service-stage__body {
+  padding: 1.85rem 2rem 2.1rem;
+}
+
+[data-theme="obsidian"] .service-stage__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .service-stage__subtitle {
+  margin-top: 0.6rem;
+  color: #cbd5e1;
+  font-size: 0.98rem;
+}
+
+[data-theme="obsidian"] .service-stage__heading {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #d4a853;
+}
+
+[data-theme="obsidian"] .service-stage__bullets {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  color: #e2e8f0;
+}
+
+[data-theme="obsidian"] .service-stage__bullets li {
+  position: relative;
+  padding-inline-start: 1.3rem;
+  line-height: 1.58;
+}
+
+[data-theme="obsidian"] .service-stage__bullets li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4a853;
+}
+
+/* Section 7: Benefits */
+[data-theme="obsidian"] .section--benefits {
+  background: #0c1017;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="obsidian"] .benefits__title {
+  text-align: center;
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .benefit-card {
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 1.6rem 1.35rem;
+}
+
+[data-theme="obsidian"] .benefit-card__num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #d4a853;
+  margin-bottom: 0.5rem;
+}
+
+[data-theme="obsidian"] .benefit-card__text {
+  color: #f1f5f9;
+}
+
+[data-theme="obsidian"] .benefits-cta__btn {
+  background: #d4a853;
+  color: #0c1017;
+}
+
+[data-theme="obsidian"] .benefits-cta__btn:hover {
+  background: #e2bc71;
+}
+
+/* Section 8: Testimonials */
+[data-theme="obsidian"] .section--testimonials {
+  background: #101620;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="obsidian"] .testimonials__title {
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .circle-nav-btn {
+  background: #141b26;
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="obsidian"] .circle-nav-btn:hover {
+  background: #d4a853;
+  color: #0c1017;
+  border-color: #d4a853;
+}
+
+[data-theme="obsidian"] .testimonials__counter {
+  color: #d4a853;
+}
+
+[data-theme="obsidian"] .testimonial-spotlight {
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-inline-start: 4px solid #d4a853;
+  border-radius: 20px;
+  padding: clamp(1.85rem, 4vw, 3.1rem);
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+[data-theme="obsidian"] .testimonial-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.45rem;
+}
+
+[data-theme="obsidian"] .testimonial-card__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.32rem);
+  color: #d4a853;
+}
+
+[data-theme="obsidian"] .testimonial-card__quote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  color: #e2e8f0;
+  line-height: 1.82;
+}
+
+[data-theme="obsidian"] .testimonial-card__sig {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+[data-theme="obsidian"] .t-dot {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="obsidian"] .t-dot.is-active {
+  width: 26px;
+  background: #d4a853;
+}
+
+[data-theme="obsidian"] .client-logo-btn {
+  background: #f8fafc;
+  opacity: 0.65;
+}
+
+[data-theme="obsidian"] .client-logo-btn.is-active,
+[data-theme="obsidian"] .client-logo-btn:hover {
+  opacity: 1;
+  border-color: #d4a853;
+}
+
+/* Section 9: Footer */
+[data-theme="obsidian"] .site-footer {
+  background: #0c1017;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+[data-theme="obsidian"] .logo-plate--footer {
+  background: #f8fafc;
+  padding: 14px 22px;
+  border-radius: 14px;
+}
+
+[data-theme="obsidian"] .footer-contact-link__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4a853;
+  display: grid;
+  place-items: center;
+}
+
+[data-theme="obsidian"] .social-btn {
+  background: #141b26;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="obsidian"] .social-btn:hover {
+  background: #d4a853;
+  color: #0c1017;
+  border-color: #d4a853;
+}
+
+[data-theme="obsidian"] .footer-form-card {
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: clamp(1.8rem, 3.8vw, 2.65rem);
+}
+
+[data-theme="obsidian"] .form-input {
+  background: #0c1017;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  color: #f8fafc;
+}
+
+[data-theme="obsidian"] .form-input:focus {
+  outline: none;
+  border-color: #d4a853;
+}
+
+[data-theme="obsidian"] .form-success {
+  background: rgba(212, 168, 83, 0.1);
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  color: #f8fafc;
+}
+
+[data-theme="obsidian"] .btn--handoff {
+  background: #d4a853;
+  color: #0c1017;
+}
+
+[data-theme="obsidian"] .btn--handoff-outline {
+  border: 1px solid #d4a853;
+  color: #f8fafc;
+}
+
+@media (max-width: 1320px) and (min-width: 861px) {
+  [data-theme="obsidian"] .site-header {
+    padding-left: 174px;
+  }
+}
+
+@media (max-width: 900px) {
+  [data-theme="obsidian"] .services-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-theme="obsidian"] .service-stage {
+    display: none;
+  }
+
+  [data-theme="obsidian"] .service-card__media {
+    display: block;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+
+  [data-theme="obsidian"] .service-card.is-expanded .service-card__inline-panel {
+    display: block;
+    margin-top: 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  [data-theme="obsidian"] .inline-panel__heading {
+    color: #d4a853;
+    font-family: var(--font-display);
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+  }
+
+  [data-theme="obsidian"] .inline-panel__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #cbd5e1;
+  }
+
+  [data-theme="obsidian"] .inline-panel__bullets li {
+    position: relative;
+    padding-inline-start: 1.1rem;
+  }
+
+  [data-theme="obsidian"] .inline-panel__bullets li::before {
+    content: "•";
+    position: absolute;
+    inset-inline-start: 0;
+    color: #d4a853;
+  }
+
+  [data-theme="obsidian"] .site-header__inner {
+    border-radius: 16px;
+    padding-left: 146px;
+  }
+}
+
+@media (max-width: 600px) {
+  [data-theme="obsidian"] .site-header {
+    padding-inline: 0.6rem;
+    top: 8px;
+  }
+
+  [data-theme="obsidian"] .site-header__inner {
+    padding: 6px 12px 6px 122px;
+  }
+}
