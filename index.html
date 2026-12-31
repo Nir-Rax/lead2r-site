@@ -35,7 +35,7 @@
     })();
   </script>
 
-  <!-- Core & Theme Stylesheets (strictly relative paths for GitHub Pages) -->
+  <!-- Core & 4 Distinct Layout Stylesheets (strictly relative paths) -->
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/theme-sapphire.css" />
   <link rel="stylesheet" href="css/theme-editorial.css" />
@@ -44,572 +44,55 @@
 </head>
 <body>
   <!-- ====================================================================
-       TOP-LEFT CIRCULAR DESIGN SWITCHER (Physical top-left in all viewports)
+       TOP-LEFT CIRCULAR LAYOUT SWITCHER (Physical top-left on all layouts)
        ==================================================================== -->
-  <aside id="theme-switcher" class="theme-switcher" dir="ltr" aria-label="בחירת עיצוב לאתר">
-    <button type="button" class="theme-dot" data-theme-btn="sapphire" aria-pressed="true" aria-label="עיצוב ספיר אקזקיוטיב" data-tooltip="ספיר אקזקיוטיב">
+  <aside id="theme-switcher" class="theme-switcher" dir="ltr" aria-label="בחירת עיצוב ולייאאוט לאתר">
+    <button type="button" class="theme-dot" data-theme-btn="sapphire" aria-pressed="true" aria-label="ספיר אקזקיוטיב - ניווט עליון קלאסי" data-tooltip="ספיר · תפריט עליון">
       <span class="theme-dot__swatch theme-dot__swatch--sapphire" aria-hidden="true"></span>
     </button>
-    <button type="button" class="theme-dot" data-theme-btn="editorial" aria-pressed="false" aria-label="עיצוב אדיטוריאל יוקרתי" data-tooltip="אדיטוריאל יוקרתי">
+    <button type="button" class="theme-dot" data-theme-btn="editorial" aria-pressed="false" aria-label="אדיטוריאל - סיידבר ימני ומגזין" data-tooltip="אדיטוריאל · סיידבר מגזין">
       <span class="theme-dot__swatch theme-dot__swatch--editorial" aria-hidden="true"></span>
     </button>
-    <button type="button" class="theme-dot" data-theme-btn="obsidian" aria-pressed="false" aria-label="עיצוב אקזקיוטיב כהה" data-tooltip="אקזקיוטיב כהה">
+    <button type="button" class="theme-dot" data-theme-btn="obsidian" aria-pressed="false" aria-label="אקזקיוטיב כהה - במה ממורכזת וניווט תחתון" data-tooltip="כהה · ניווט תחתון צף">
       <span class="theme-dot__swatch theme-dot__swatch--obsidian" aria-hidden="true"></span>
     </button>
-    <button type="button" class="theme-dot" data-theme-btn="canvas" aria-pressed="false" aria-label="עיצוב סטודיו מודרני" data-tooltip="סטודיו מודרני">
+    <button type="button" class="theme-dot" data-theme-btn="canvas" aria-pressed="false" aria-label="סטודיו מודרני - מסך מפוצל 50/50 ותפריט מלא" data-tooltip="סטודיו · 50/50 מפוצל">
       <span class="theme-dot__swatch theme-dot__swatch--canvas" aria-hidden="true"></span>
     </button>
   </aside>
 
-  <!-- Right-edge Floating Section Progress Rail (visible in Canvas Studio theme on wide desktop) -->
-  <nav class="section-rail" aria-label="ניווט מהיר בין אזורי האתר">
-    <a href="#hero" class="section-rail__item is-active" data-rail-target="hero" aria-label="פתיחה">
-      <span class="section-rail__dot" aria-hidden="true"></span>
-      <span class="section-rail__label">L2R</span>
-    </a>
-    <a href="#about" class="section-rail__item" data-rail-target="about" aria-label="מי אני">
-      <span class="section-rail__dot" aria-hidden="true"></span>
-      <span class="section-rail__label">מי אני</span>
-    </a>
-    <a href="#services" class="section-rail__item" data-rail-target="services" aria-label="השירותים שלי">
-      <span class="section-rail__dot" aria-hidden="true"></span>
-      <span class="section-rail__label">השירותים שלי</span>
-    </a>
-    <a href="#testimonials" class="section-rail__item" data-rail-target="testimonials" aria-label="לקוחות ממליצים">
-      <span class="section-rail__dot" aria-hidden="true"></span>
-      <span class="section-rail__label">לקוחות ממליצים</span>
-    </a>
-    <a href="#contact" class="section-rail__item" data-rail-target="contact" aria-label="צור קשר">
-      <span class="section-rail__dot" aria-hidden="true"></span>
-      <span class="section-rail__label">צור קשר</span>
-    </a>
-  </nav>
+  <!-- Dynamic Layout Root — Entire DOM architecture switches per theme! -->
+  <div id="app-root"></div>
 
-  <!-- ====================================================================
-       SITE HEADER & MOBILE DRAWER
-       ==================================================================== -->
-  <header id="site-header" class="site-header">
-    <div class="site-header__inner">
-      <a href="#hero" class="site-brand" aria-label="L2R Lead to Results - חזרה לראש העמוד">
-        <span class="logo-plate logo-plate--header">
-          <img src="assets/images/l2r-logo.png" alt="L2R Lead to Results" class="site-brand__logo" width="110" height="62" />
+  <!-- Adaptive Navigation Overlay (Mobile Drawer / Full-Screen Canvas Menu) -->
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true">
+    <div class="nav-overlay__backdrop" data-close-nav></div>
+    <div class="nav-overlay__panel" role="dialog" aria-modal="true" aria-label="תפריט ניווט">
+      <div class="nav-overlay__head">
+        <span class="logo-plate logo-plate--overlay">
+          <img src="assets/images/l2r-logo.png" alt="L2R Lead to Results" class="nav-overlay__logo" />
         </span>
-      </a>
-
-      <nav class="site-nav" aria-label="אתר">
-        <ul class="site-nav__list">
-          <li><a href="#about" class="site-nav__link" data-nav-target="about">מי אני</a></li>
-          <li><a href="#services" class="site-nav__link" data-nav-target="services">השירותים שלי</a></li>
-          <li><a href="#testimonials" class="site-nav__link" data-nav-target="testimonials">לקוחות ממליצים</a></li>
-          <li><a href="#contact" class="site-nav__link" data-nav-target="contact">צור קשר</a></li>
-        </ul>
-      </nav>
-
-      <div class="site-header__actions">
-        <a href="#contact" class="header-cta">לשיחת ייעוץ ללא עלות</a>
-        <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="פתיחת תפריט ניווט">
-          <span class="mobile-menu-toggle__line"></span>
-          <span class="mobile-menu-toggle__line"></span>
-          <span class="mobile-menu-toggle__line"></span>
+        <button type="button" class="nav-overlay__close" data-close-nav aria-label="סגירת תפריט">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
         </button>
       </div>
-    </div>
-  </header>
-
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer__backdrop" data-close-drawer></div>
-    <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="תפריט ניווט">
-      <div class="mobile-drawer__head">
-        <span class="logo-plate logo-plate--drawer">
-          <img src="assets/images/l2r-logo.png" alt="L2R Lead to Results" class="mobile-drawer__logo" />
-        </span>
-        <button type="button" class="mobile-drawer__close" data-close-drawer aria-label="סגירת תפריט">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12" /></svg>
-        </button>
-      </div>
-      <nav class="mobile-drawer__nav" aria-label="תפריט נייד">
-        <a href="#about" class="mobile-drawer__link" data-close-drawer>מי אני</a>
-        <a href="#services" class="mobile-drawer__link" data-close-drawer>השירותים שלי</a>
-        <a href="#testimonials" class="mobile-drawer__link" data-close-drawer>לקוחות ממליצים</a>
-        <a href="#contact" class="mobile-drawer__link" data-close-drawer>צור קשר</a>
+      <nav class="nav-overlay__links" aria-label="תפריט נייד">
+        <a href="#about" class="nav-overlay__link" data-close-nav><span class="nav-overlay__idx">01</span><span>מי אני</span></a>
+        <a href="#services" class="nav-overlay__link" data-close-nav><span class="nav-overlay__idx">02</span><span>השירותים שלי</span></a>
+        <a href="#testimonials" class="nav-overlay__link" data-close-nav><span class="nav-overlay__idx">03</span><span>לקוחות ממליצים</span></a>
+        <a href="#contact" class="nav-overlay__link" data-close-nav><span class="nav-overlay__idx">04</span><span>צור קשר</span></a>
       </nav>
-      <div class="mobile-drawer__cta-wrap">
-        <a href="#contact" class="btn btn--primary mobile-drawer__cta" data-close-drawer>לשיחת ייעוץ ללא עלות</a>
+      <div class="nav-overlay__foot">
+        <a href="#contact" class="btn btn--primary nav-overlay__cta" data-close-nav>לשיחת ייעוץ ללא עלות</a>
+        <div class="nav-overlay__contacts">
+          <a href="tel:0587811018" dir="ltr">058-7811018</a>
+          <a href="mailto:lotem.to.r@gmail.com" dir="ltr">lotem.to.r@gmail.com</a>
+        </div>
       </div>
     </div>
   </div>
 
-  <main id="main-content">
-    <!-- ==================================================================
-         SECTION 1: HERO
-         ================================================================== -->
-    <section id="hero" class="hero">
-      <div class="hero__bg-layer" aria-hidden="true"></div>
-      <div class="container hero__grid">
-        <div class="hero__content reveal">
-          <div class="hero__logo-wrap">
-            <span class="logo-plate logo-plate--hero">
-              <img src="assets/images/l2r-logo.png" alt="L2R Lead to Results" class="hero__logo" width="160" height="91" />
-            </span>
-          </div>
-          <h1 class="hero__title">מגשימים חזון באמצעות פיתוח עסקי אפקטיבי</h1>
-          <p class="hero__subtitle">לוטם אביטבול - פיתוח עסקי ואסטרטגיה שיווקית לעסקים וחברות</p>
-          <div class="hero__actions">
-            <a href="#contact" class="btn btn--primary hero__cta">
-              <span>לשיחת ייעוץ ללא עלות</span>
-              <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero__media reveal">
-          <div class="hero__portrait-frame">
-            <img src="assets/images/lotem-hero.jpg" alt="לוטם אביטבול - פיתוח עסקי ואסטרטגיה שיווקית" class="hero__portrait" width="900" height="1200" fetchpriority="high" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 2: PAIN POINTS & VALUE PROPOSITION
-         ================================================================== -->
-    <section id="why" class="section section--why">
-      <div class="container">
-        <div class="why__layout">
-          <div class="why__questions-col reveal">
-            <h2 class="section__title why__title">אם אתם עסק או חברה ובזמן האחרון שאלתם את עצמכם</h2>
-            <ul class="question-list">
-              <li class="question-item">
-                <span class="question-item__marker" aria-hidden="true">
-                  <span class="question-item__num">01</span>
-                  <span class="question-item__q">?</span>
-                </span>
-                <span class="question-item__text">איך אפשר לשפר את <strong>התדמית העסקית</strong> שלנו</span>
-              </li>
-              <li class="question-item">
-                <span class="question-item__marker" aria-hidden="true">
-                  <span class="question-item__num">02</span>
-                  <span class="question-item__q">?</span>
-                </span>
-                <span class="question-item__text">למה אנחנו מתקשים <strong>לגייס לקוחות חדשים</strong></span>
-              </li>
-              <li class="question-item">
-                <span class="question-item__marker" aria-hidden="true">
-                  <span class="question-item__num">03</span>
-                  <span class="question-item__q">?</span>
-                </span>
-                <span class="question-item__text">איך נוכל <strong>לצמוח ולהתפתח</strong> לקהלים נוספים</span>
-              </li>
-              <li class="question-item">
-                <span class="question-item__marker" aria-hidden="true">
-                  <span class="question-item__num">04</span>
-                  <span class="question-item__q">?</span>
-                </span>
-                <span class="question-item__text">איך נוכל לייצר <strong>תוצאות אפקטיביות</strong> יותר בעסק</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="why__narrative-col reveal">
-            <h2 class="why__subhead">אז כנראה שיש לנו עבודה ביחד</h2>
-            <div class="why__prose">
-              <p class="why__lead">מה הסיבה לכך שלא מעט בעלי עסקים שיש להם מוצרים או שירותים מעולים ובעלי ערך לא מגיעים להצלחה הראויה להם?</p>
-              <p>לרוב זה קורה כי הם לא יודעים מאיפה להתחיל תהליך יעיל של פיתוח עסקי אפקטיבי</p>
-              <p>הם מוצאים את עצמם עם ריבוי משימות שלא מקודמות, אבודים בסדרי עדיפויות, לא מצליחים למשוך את קהלי היעד הרלוונטיים ולא בטוחים איך לשווק נכון עם מסרים שיווקיים שיעבדו עבורם</p>
-              <p>גם אם מדובר בעסק שכבר עובד, לרוב מערך המכירות והשירות לוקה בחסר ואין מסע לקוח מוצלח, מה שפוגע בתדמית העסק</p>
-              <p>בעידן שבו תדמית עסקית היא נכס אסטרטגי אני נתקלת בלא מעט עסקים וחברות שעדיין לא משקיעים זמן ומשאבים בפיתוח עסקי יעיל ונשארים במודל עסקי ישן בזמן שהעולם העסקי והחידושים שבאים איתו דוהר בקצב מהיר</p>
-            </div>
-            <div class="why__takeaway">
-              <h2 class="why__takeaway-text">השקעה בפיתוח עסקי זה המפתח לצמיחת העסק שלכם!</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 3: BUSINESS DEVELOPMENT PLAN & OUTCOMES
-         ================================================================== -->
-    <section id="plan" class="section section--plan">
-      <div class="plan__backdrop" aria-hidden="true"></div>
-      <div class="container plan__container">
-        <div class="section__header reveal">
-          <h2 class="section__title plan__title">מה כוללת תוכנית לפיתוח עסקי:</h2>
-        </div>
-
-        <ol class="plan-grid">
-          <li class="plan-card reveal">
-            <div class="plan-card__top">
-              <span class="plan-card__step" aria-hidden="true">01</span>
-              <span class="plan-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg>
-              </span>
-            </div>
-            <h3 class="plan-card__text">ניתוח מעמיק של מצב העסק</h3>
-          </li>
-
-          <li class="plan-card reveal">
-            <div class="plan-card__top">
-              <span class="plan-card__step" aria-hidden="true">02</span>
-              <span class="plan-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8" /><path d="M17 7h4v4" /></svg>
-              </span>
-            </div>
-            <h3 class="plan-card__text">גיבוש אסטרטגיה שיווקית לטווח ארוך</h3>
-          </li>
-
-          <li class="plan-card reveal">
-            <div class="plan-card__top">
-              <span class="plan-card__step" aria-hidden="true">03</span>
-              <span class="plan-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></svg>
-              </span>
-            </div>
-            <h3 class="plan-card__text">בניית מערכי עבודה לפיתוח עסקי עבור שירותים או מוצרים חדשים לשיווק</h3>
-          </li>
-
-          <li class="plan-card reveal">
-            <div class="plan-card__top">
-              <span class="plan-card__step" aria-hidden="true">04</span>
-              <span class="plan-card__icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-              </span>
-            </div>
-            <h3 class="plan-card__text">ייעול תהליכי מכירה ושירות וטיפול בהתנגדויות</h3>
-          </li>
-        </ol>
-      </div>
-
-      <div class="outcomes-band">
-        <div class="container">
-          <h2 class="outcomes-band__title reveal">וכל זה יוביל אתכם לתוצאות מנצחות שיחסכו לכם כסף בטווח הארוך!</h2>
-          <ul class="outcomes-grid">
-            <li class="outcome-item reveal">
-              <span class="outcome-item__check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              </span>
-              <h3 class="outcome-item__text">תדמית עסקית חזקה ועסק משגשג ורווחי יותר</h3>
-            </li>
-            <li class="outcome-item reveal">
-              <span class="outcome-item__check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              </span>
-              <h3 class="outcome-item__text">בניית יתרון תחרותי בולט מול המתחרים</h3>
-            </li>
-            <li class="outcome-item reveal">
-              <span class="outcome-item__check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              </span>
-              <h3 class="outcome-item__text">יצירת תשתית עסקית יעילה ואפקטיבית</h3>
-            </li>
-            <li class="outcome-item reveal">
-              <span class="outcome-item__check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              </span>
-              <h3 class="outcome-item__text">ליווי בצמיחה והתפתחות מתמדת של העסק</h3>
-            </li>
-            <li class="outcome-item reveal">
-              <span class="outcome-item__check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              </span>
-              <h3 class="outcome-item__text"><strong>שיפור הרווחה האישית והמורל</strong> של העובדים בחברה</h3>
-            </li>
-            <li class="outcome-item reveal">
-              <span class="outcome-item__check" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              </span>
-              <h3 class="outcome-item__text"><strong>ייעול תהליכי מכירה</strong> ושיטות עבודה להמשך צמיחה עסקית</h3>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 4: ABOUT ("מי אני?")
-         ================================================================== -->
-    <section id="about" class="section section--about">
-      <div class="container">
-        <div class="about__grid">
-          <div class="about__content reveal">
-            <h2 class="section__title about__title">מי אני?</h2>
-            <div class="about__prose">
-              <p class="about__intro">
-                <strong>נעים מאוד אני לוטם אביטבול, נשואה לניר</strong><br />
-                מומחית בפיתוח עסקי עם ניסיון של למעלה מעשור בתחומי השיווק, המכירות והשירות
-              </p>
-              <p>בתפקידי האחרון כמנהלת שיווק ופיתוח עסקי, הובלתי פרויקטים שיווקיים בחברה, הדרכתי צוותי מכירות, וייעלתי תהליכי מכירה ושירות ללקוחות עסקיים</p>
-              <p>אני חיה ונושמת את השליחות שלי לתמוך ולהוביל בעלי עסקים להצלחה וכיום אני מביאה את כל הידע והניסיון שצברתי כדי לעזור לעסקים ליצור תשתית ארגונית יעילה ומבוססת תוצאות</p>
-              <p>יחד נחשוף את הייחודיות של העסק שלך ונבנה תדמית חזקה, נגבש תוכנית עבודה מותאמת אישית לצרכים ולחוזקות שלך, הכוללת אסטרטגיה שיווקית פיתוח עסקי אפקטיבי ומסע לקוח מדויק שיוביל להגדלת המכירות ועלייה ברווחים</p>
-              <blockquote class="about__quote">
-                מה שמבדל עסקים רגילים מעסקים מצליחים ויוצאי דופן הם עסקים המבינים שחיבור בין ערך המוצר או השירות לצורך הרגשי של הלקוח הוא חלק בלתי נפרד מההצלחה העסקית שלהם והתדמית שהם יוצרים
-              </blockquote>
-              <p>אני מאמינה שאין "נוסחת קסם" או שיטה אחת להצלחה עסקית כל עסק נתקל באתגרים וצרכים משלו, ולכן אני פועלת לבניית מערכי פיתוח להצלחת העסק בהתאמה אישית ללא צורך בגיוס, הכשרה ועלויות גבוהות של עובד מטעמכם</p>
-              <p>כחלק מהובלה להצלחה אני גם מעבירה הדרכות למוקדים וצוותי מכירה ומעניקה כלים פרקטיים להגדלת המכירות בעסק</p>
-            </div>
-          </div>
-
-          <div class="about__media reveal">
-            <figure class="about__figure">
-              <img src="assets/images/lotem-lecture.jpg" alt="לוטם אביטבול מרצה" class="about__photo" width="820" height="1025" />
-            </figure>
-          </div>
-        </div>
-
-        <div class="about__cta-banner reveal">
-          <a href="#contact" class="about__cta-link">
-            <span>לוטם - גם אנחנו רוצים לקדם את העסק עם פיתוח עסקי אפקטיבי</span>
-            <svg class="btn__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 5: TARGET AUDIENCE ("למי השירותים שלי מתאימים")
-         ================================================================== -->
-    <section id="audience" class="section section--audience">
-      <div class="container">
-        <div class="section__header reveal">
-          <h2 class="section__title audience__title">למי השירותים שלי מתאימים</h2>
-        </div>
-        <ul class="audience-grid">
-          <li class="audience-card reveal">
-            <span class="audience-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" /></svg>
-            </span>
-            <span class="audience-card__text">עסקים ויזמים בתחילת דרכם</span>
-          </li>
-          <li class="audience-card reveal">
-            <span class="audience-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" /></svg>
-            </span>
-            <span class="audience-card__text">עסקים קטנים 1-3 עובדים</span>
-          </li>
-          <li class="audience-card reveal">
-            <span class="audience-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" /></svg>
-            </span>
-            <span class="audience-card__text">חברות ועסקים בינוניים מעל 8 עובדים</span>
-          </li>
-          <li class="audience-card reveal">
-            <span class="audience-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.9 9.1L22 12L14.9 14.9L12 22L9.1 14.9L2 12L9.1 9.1L12 2Z" /></svg>
-            </span>
-            <span class="audience-card__text">ארגונים וחברות עם מוקדי מכירות ושירות</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 6: SERVICES ("השירותים שלי:")
-         Adapts UX per theme:
-           - Sapphire: 2x2 Cards -> Centered Modal
-           - Editorial: Inline Expandable Editorial Dossier
-           - Obsidian: Tabbed Master-Detail Stage (desktop) / inline (mobile)
-           - Canvas: Staggered Studio Cards -> Off-Canvas Side Drawer
-         ================================================================== -->
-    <section id="services" class="section section--services">
-      <div class="container">
-        <div class="section__header reveal">
-          <h2 class="section__title services__title">השירותים שלי:</h2>
-        </div>
-
-        <div class="services-workspace">
-          <!-- Cards / Tabs Container (populated by js/app.js from L2R_DATA.services) -->
-          <div id="services-list" class="services-grid"></div>
-
-          <!-- Split Master-Detail Stage (shown on desktop in Obsidian theme) -->
-          <article id="service-stage" class="service-stage" aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 7: PROCESS BENEFITS & CLOSING CTA
-         ================================================================== -->
-    <section id="benefits" class="section section--benefits">
-      <div class="benefits__backdrop" aria-hidden="true"></div>
-      <div class="container benefits__container">
-        <div class="section__header reveal">
-          <h2 class="section__title benefits__title">מה תקבלו מתהליך הליווי איתי ?</h2>
-        </div>
-
-        <ul class="benefits-grid">
-          <li class="benefit-card reveal">
-            <span class="benefit-card__num" aria-hidden="true">01</span>
-            <h3 class="benefit-card__text">פיצוח הייחודיות והסיפור של העסק</h3>
-          </li>
-          <li class="benefit-card reveal">
-            <span class="benefit-card__num" aria-hidden="true">02</span>
-            <h3 class="benefit-card__text">יצירת סדר ארגוני ונהלי עבודה יעילים</h3>
-          </li>
-          <li class="benefit-card reveal">
-            <span class="benefit-card__num" aria-hidden="true">03</span>
-            <h3 class="benefit-card__text">ייעול תהליכי מכירה ושירות ללקוחות קיימים</h3>
-          </li>
-          <li class="benefit-card reveal">
-            <span class="benefit-card__num" aria-hidden="true">04</span>
-            <h3 class="benefit-card__text">מסע לקוח מדויק ומותאם אישית</h3>
-          </li>
-        </ul>
-
-        <div class="benefits-cta reveal">
-          <h2 class="benefits-cta__headline">אני כאן כדי להוביל אתכם להישגים חדשים</h2>
-          <p class="benefits-cta__subline">מוכנים לקחת את העסק לשלב הבא?</p>
-          <a href="#contact" class="btn btn--accent benefits-cta__btn">
-            <span>כן! לקביעת שיחת ייעוץ</span>
-            <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================================================================
-         SECTION 8: TESTIMONIALS ("לקוחות ממליצים") — ALL 12 VERBATIM
-         Adapts UX per theme:
-           - Sapphire & Obsidian: Spotlight Carousel + Clickable 12-Client Logo Rail
-           - Editorial: 2-Column Magazine Spread (with show-all toggle)
-           - Canvas: Horizontal Multi-Card Snap-Scroll Deck
-         ================================================================== -->
-    <section id="testimonials" class="section section--testimonials">
-      <div class="container">
-        <div class="section__header testimonials__header reveal">
-          <h2 class="section__title testimonials__title">לקוחות ממליצים</h2>
-          <div class="testimonials__controls">
-            <button type="button" id="testimonial-prev" class="circle-nav-btn" aria-label="הקודם" title="הקודם">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
-            </button>
-            <span id="testimonial-counter" class="testimonials__counter" aria-live="polite">1 / 12</span>
-            <button type="button" id="testimonial-next" class="circle-nav-btn" aria-label="הבא" title="הבא">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Spotlight / Spread / Deck Viewport (populated by js/app.js) -->
-        <div id="testimonials-viewport" class="testimonials-viewport"></div>
-
-        <!-- Pagination Dots & Show-All Editorial Control -->
-        <div class="testimonials__footer-nav">
-          <div id="testimonials-dots" class="testimonials-dots" role="tablist" aria-label="שקופיות"></div>
-          <button type="button" id="editorial-toggle-all" class="btn btn--ghost editorial-toggle-all" aria-expanded="false">הצג את כל 12 ההמלצות</button>
-        </div>
-
-        <!-- Clickable 12-Client Logo Strip -->
-        <div id="client-logos-rail" class="client-logos-rail" aria-label="בחירת לקוח ממליץ"></div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ====================================================================
-       SECTION 9: CONTACT & FOOTER
-       ==================================================================== -->
-  <footer id="contact" class="site-footer">
-    <div class="site-footer__backdrop" aria-hidden="true"></div>
-    <div class="container site-footer__grid">
-      <!-- Contact Details Column (Right in RTL) -->
-      <div class="footer-info reveal">
-        <div class="footer-info__logo-wrap">
-          <span class="logo-plate logo-plate--footer">
-            <img src="assets/images/l2r-logo.png" alt="L2R Lead to Results" class="footer-info__logo" width="210" height="119" />
-          </span>
-        </div>
-
-        <h3 class="footer-info__heading">פרטי יצירת קשר</h3>
-
-        <ul class="footer-contact-list">
-          <li>
-            <a href="tel:0587811018" class="footer-contact-link">
-              <span class="footer-contact-link__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-              </span>
-              <span>מס' טלפון - <bdi dir="ltr">058-7811018</bdi></span>
-            </a>
-          </li>
-          <li>
-            <a href="mailto:lotem.to.r@gmail.com" class="footer-contact-link">
-              <span class="footer-contact-link__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 6l-10 7L2 6" /></svg>
-              </span>
-              <span>מייל - <bdi dir="ltr">lotem.to.r@gmail.com</bdi></span>
-            </a>
-          </li>
-        </ul>
-
-        <div class="social-bar" aria-label="סרגל קישורים לרשתות חברתיות">
-          <a href="https://wa.me/972587811018" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp" title="WhatsApp">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" /></svg>
-          </a>
-          <a href="tel:0587811018" class="social-btn" aria-label="Phone" title="טלפון">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-          </a>
-          <a href="mailto:lotem.to.r@gmail.com" class="social-btn" aria-label="Email" title="מייל">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 6l-10 7L2 6" /></svg>
-          </a>
-          <a href="#contact-form" class="social-btn" aria-label="Instagram" title="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
-          </a>
-          <a href="#contact-form" class="social-btn" aria-label="LinkedIn" title="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Consultation Form Column (Left in RTL) -->
-      <div class="footer-form-card reveal">
-        <h2 class="footer-form-card__title">לשיחת ייעוץ ללא עלות מלאו את הפרטים הבאים</h2>
-
-        <form id="contact-form" class="contact-form" novalidate>
-          <div class="form-row">
-            <div class="form-field">
-              <label for="field-name" class="form-label">שם מלא <span aria-hidden="true">*</span></label>
-              <input type="text" id="field-name" name="fullName" class="form-input" required autocomplete="name" />
-              <span class="form-error" id="err-name" role="alert"></span>
-            </div>
-
-            <div class="form-field">
-              <label for="field-field" class="form-label">תחום עיסוק <span aria-hidden="true">*</span></label>
-              <input type="text" id="field-field" name="businessField" class="form-input" required />
-              <span class="form-error" id="err-field" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="field-phone" class="form-label">טלפון <span aria-hidden="true">*</span></label>
-              <input type="tel" id="field-phone" name="phone" class="form-input" dir="ltr" required autocomplete="tel" />
-              <span class="form-error" id="err-phone" role="alert"></span>
-            </div>
-
-            <div class="form-field">
-              <label for="field-email" class="form-label">אימייל <span aria-hidden="true">*</span></label>
-              <input type="email" id="field-email" name="email" class="form-input" dir="ltr" required autocomplete="email" />
-              <span class="form-error" id="err-email" role="alert"></span>
-            </div>
-          </div>
-
-          <div class="form-submit-wrap">
-            <button type="submit" class="btn btn--primary form-submit-btn">לפרטים נוספים</button>
-          </div>
-
-          <div id="form-success" class="form-success" role="status" aria-live="polite" hidden>
-            <p class="form-success__message">תודה שהשארת פרטים! אצור קשר בהקדם</p>
-            <div class="form-success__actions">
-              <a id="form-wa-handoff" href="https://wa.me/972587811018" target="_blank" rel="noopener noreferrer" class="btn btn--handoff">שליחה מהירה בוואטסאפ</a>
-              <a id="form-mail-handoff" href="mailto:lotem.to.r@gmail.com" class="btn btn--handoff-outline">שליחה במייל</a>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ====================================================================
-       ADAPTIVE SERVICE DETAIL OVERLAY (Centered Modal in Sapphire / Slide-Over Drawer in Canvas)
-       ==================================================================== -->
+  <!-- Adaptive Service Detail Overlay (Centered Modal in Sapphire / Left Slide-Over Drawer in Canvas) -->
   <div id="service-overlay" class="service-overlay" aria-hidden="true">
     <div class="service-overlay__backdrop" data-close-service></div>
     <div class="service-overlay__dialog" role="dialog" aria-modal="true" aria-labelledby="service-overlay-title">
@@ -632,6 +115,7 @@
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/layouts.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
