@@ -1,634 +1,212 @@
 /* ==========================================================================
-   THEME 2: EDITORIAL LUXURY (Warm Boutique Magazine & Atelier)
-   Palette: #F7F3EC linen paper, #FFFDF9 card stock, #1F1B18 espresso ink, #9A6332 bronze
-   UX: Magazine masthead, sharp museum frames, numbered manifesto, inline
-       expandable editorial service dossiers, 2-column magazine testimonial spread
+   LAYOUT 2: EDITORIAL MAGAZINE DOSSIER (ed-*)
+   FIXED RIGHT 260px SIDEBAR (NO top navbar!) | Vertical Full-Width Cover Hero
+   2-Column Newspaper Prose | Reversed Sticky About | Accordion Service Rows
+   2-Col Masonry Spread | Centered Single-Column Espresso Salon Footer
    ========================================================================== */
 
 [data-theme="editorial"] {
   --font-display: 'Frank Ruhl Libre', Georgia, serif;
   --font-body: 'Heebo', system-ui, sans-serif;
-
   --bg-page: #f7f3ec;
   --bg-surface: #fffdf9;
-  --bg-surface-alt: #efe9de;
   --ink-primary: #1f1b18;
   --ink-secondary: #4a4037;
-  --ink-muted: #786a5c;
   --accent: #9a6332;
   --accent-hover: #7f4f24;
   --accent-contrast: #fffdf9;
-  --border-subtle: rgba(31, 27, 24, 0.14);
-
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-pill: 2px;
+  --border-subtle: rgba(31, 27, 24, 0.16);
 }
 
-/* Subtle linen grain on editorial background */
 [data-theme="editorial"] body {
   background-color: #f7f3ec;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
-/* Magazine Masthead Header */
-[data-theme="editorial"] .site-header {
-  background: rgba(247, 243, 236, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .site-header__inner {
-  min-height: 82px;
-}
-
-[data-theme="editorial"] .site-nav__link {
-  font-family: 'Heebo', sans-serif;
-  font-size: 0.92rem;
-  letter-spacing: 0.03em;
-  color: #4a4037;
-}
-
-[data-theme="editorial"] .site-nav__link:hover,
-[data-theme="editorial"] .site-nav__link.is-active {
-  color: #9a6332;
-}
-
-[data-theme="editorial"] .site-nav__link.is-active::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: -2px;
-  height: 1px;
-  background: #9a6332;
-}
-
-[data-theme="editorial"] .header-cta {
-  border-radius: 0;
-  border: 1px solid #1f1b18;
-  color: #1f1b18;
-  background: transparent;
-  font-family: 'Heebo', sans-serif;
-  letter-spacing: 0.02em;
-}
-
-[data-theme="editorial"] .header-cta:hover {
-  background: #1f1b18;
-  color: #f7f3ec;
-}
-
-[data-theme="editorial"] .mobile-menu-toggle {
-  border-radius: 0;
-  border: 1px solid rgba(31, 27, 24, 0.2);
-  color: #1f1b18;
-}
-
-/* Sharp museum-framed Hero */
-[data-theme="editorial"] .hero {
-  background: transparent;
-  padding-block: clamp(3rem, 6vw, 5.5rem);
-  border-bottom: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .hero__logo-wrap {
-  margin-bottom: 1.65rem;
-}
-
-[data-theme="editorial"] .hero__logo {
-  height: 68px;
-  width: auto;
-}
-
-[data-theme="editorial"] .hero__title {
-  font-weight: 700;
-  font-size: clamp(2.4rem, 1.55rem + 3.2vw, 4.1rem);
-  line-height: 1.1;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .hero__subtitle {
-  margin-top: 1.4rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(154, 99, 50, 0.45);
-  color: #4a4037;
-  max-width: 520px;
-}
-
-[data-theme="editorial"] .hero__portrait-frame {
-  border-radius: 2px;
-  padding: 12px;
+/* Fixed Right Vertical Sidebar (Completely different navigation paradigm!) */
+.ed-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 260px;
   background: #fffdf9;
-  border: 1px solid rgba(31, 27, 24, 0.14);
-  box-shadow: 0 22px 50px rgba(31, 27, 24, 0.1);
-}
-
-[data-theme="editorial"] .hero__portrait {
-  filter: sepia(0.08) contrast(1.03);
-}
-
-/* Section 2: Numbered Editorial Manifesto */
-[data-theme="editorial"] .section--why {
-  background: #fffdf9;
-  border-bottom: 1px solid rgba(31, 27, 24, 0.12);
-}
-
-[data-theme="editorial"] .why__title {
-  color: #1f1b18;
-  font-weight: 700;
-}
-
-[data-theme="editorial"] .question-list {
-  gap: 0;
-  border-top: 1px solid rgba(31, 27, 24, 0.16);
-}
-
-[data-theme="editorial"] .question-item {
-  padding-block: 1.15rem;
-  border-bottom: 1px solid rgba(31, 27, 24, 0.14);
-  align-items: baseline;
-}
-
-[data-theme="editorial"] .question-item__num {
-  display: inline-block;
-  font-family: 'Frank Ruhl Libre', serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  color: #9a6332;
-  min-width: 34px;
-}
-
-[data-theme="editorial"] .question-item__q {
-  display: none;
-}
-
-[data-theme="editorial"] .why__subhead {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-weight: 700;
-  font-size: clamp(1.65rem, 1.3rem + 1vw, 2.3rem);
-  color: #9a6332;
-}
-
-[data-theme="editorial"] .why__lead {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 1.28rem;
-  line-height: 1.55;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .why__prose {
-  color: #4a4037;
-}
-
-[data-theme="editorial"] .why__takeaway {
-  padding-block: 1.3rem;
-  border-top: 2px solid #1f1b18;
-  border-bottom: 1px solid rgba(31, 27, 24, 0.18);
-}
-
-[data-theme="editorial"] .why__takeaway-text {
-  color: #1f1b18;
-  font-weight: 700;
-}
-
-/* Section 3: Plan & Outcomes */
-[data-theme="editorial"] .section--plan {
-  background: #26201b;
-  color: #f7f3ec;
-}
-
-[data-theme="editorial"] .plan__backdrop {
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(180deg, rgba(38, 32, 27, 0.9) 0%, rgba(31, 27, 24, 0.94) 100%),
-                    url('../assets/images/mountains.jpg');
-  background-size: cover;
-  background-position: center;
-  filter: sepia(0.35);
-}
-
-[data-theme="editorial"] .plan__title {
-  color: #f7f3ec;
-  text-align: center;
-}
-
-[data-theme="editorial"] .plan-card {
-  background: transparent;
-  border: 1px solid rgba(247, 243, 236, 0.22);
-  padding: 1.8rem 1.4rem;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
-}
-
-[data-theme="editorial"] .plan-card:hover {
-  border-color: #d6a46d;
-  background: rgba(255, 253, 249, 0.04);
-}
-
-[data-theme="editorial"] .plan-card__step {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 1.4rem;
-  color: #d6a46d;
-}
-
-[data-theme="editorial"] .plan-card__icon {
-  color: rgba(247, 243, 236, 0.72);
-}
-
-[data-theme="editorial"] .plan-card__text {
-  font-family: 'Heebo', sans-serif;
-  font-weight: 500;
-  color: #f7f3ec;
-}
-
-[data-theme="editorial"] .outcomes-band {
-  border-top: 1px solid rgba(247, 243, 236, 0.16);
-  background: rgba(0, 0, 0, 0.18);
-}
-
-[data-theme="editorial"] .outcome-item {
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(247, 243, 236, 0.14);
-}
-
-[data-theme="editorial"] .outcome-item__check {
-  color: #d6a46d;
-}
-
-/* Section 4: About */
-[data-theme="editorial"] .section--about {
-  background: #f7f3ec;
-}
-
-[data-theme="editorial"] .about__title {
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .about__intro {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 1.25rem;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .about__prose {
-  color: #4a4037;
-}
-
-[data-theme="editorial"] .about__quote {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 1.22rem;
-  line-height: 1.65;
-  padding: 1.25rem 1.5rem;
-  border-inline-start: 2px solid #9a6332;
-  color: #1f1b18;
-  background: #fffdf9;
-}
-
-[data-theme="editorial"] .about__figure {
-  padding: 12px;
-  background: #fffdf9;
-  border: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .about__photo {
-  filter: sepia(0.08) contrast(1.04);
-}
-
-[data-theme="editorial"] .about__cta-link {
-  background: #1f1b18;
-  color: #f7f3ec;
-  border-radius: 2px;
-  font-family: 'Frank Ruhl Libre', serif;
-  font-weight: 500;
-  font-size: clamp(1.12rem, 1rem + 0.5vw, 1.45rem);
-}
-
-[data-theme="editorial"] .about__cta-link:hover {
-  background: #9a6332;
-}
-
-/* Section 5: Target Audience */
-[data-theme="editorial"] .section--audience {
-  background: #efe9de;
-  border-block: 1px solid rgba(31, 27, 24, 0.12);
-}
-
-[data-theme="editorial"] .audience__title {
-  color: #1f1b18;
-  text-align: center;
-}
-
-[data-theme="editorial"] .audience-card {
-  background: #fffdf9;
-  padding: 1.5rem 1.75rem;
-  border: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .audience-card__icon {
-  color: #9a6332;
-  flex-shrink: 0;
-}
-
-/* Section 6: Services (INLINE EXPANDABLE EDITORIAL DOSSIER — No modal!) */
-[data-theme="editorial"] .section--services {
-  background: #fffdf9;
-}
-
-[data-theme="editorial"] .services__title {
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .services-grid {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid #1f1b18;
-}
-
-[data-theme="editorial"] .service-card {
-  border-bottom: 1px solid rgba(31, 27, 24, 0.16);
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  padding-block: clamp(1.6rem, 3vw, 2.3rem);
-  align-items: start;
-}
-
-[data-theme="editorial"] .service-card__media {
-  border: 1px solid rgba(31, 27, 24, 0.12);
-  padding: 6px;
-  background: #f7f3ec;
-}
-
-[data-theme="editorial"] .service-card__index {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #9a6332;
-  display: block;
-  margin-bottom: 0.35rem;
-}
-
-[data-theme="editorial"] .service-card__title {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: clamp(1.4rem, 1.2rem + 0.65vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.28;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .service-card__subtitle {
-  margin-top: 0.6rem;
-  color: #4a4037;
-}
-
-[data-theme="editorial"] .service-card__action {
-  margin-top: 1.25rem;
-}
-
-[data-theme="editorial"] .service-card__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: 'Heebo', sans-serif;
-  font-weight: 600;
-  font-size: 0.94rem;
-  color: #9a6332;
-  border-bottom: 1px solid #9a6332;
-  padding-bottom: 3px;
-}
-
-[data-theme="editorial"] .service-card__btn:hover {
-  color: #1f1b18;
-  border-color: #1f1b18;
-}
-
-[data-theme="editorial"] .service-card.is-expanded .service-card__inline-panel {
-  display: block;
-  margin-top: 1.35rem;
-  padding: 1.35rem 1.5rem;
-  background: #f7f3ec;
-  border-inline-start: 2px solid #9a6332;
-}
-
-[data-theme="editorial"] .inline-panel__heading {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-weight: 700;
-  font-size: 1.12rem;
-  color: #1f1b18;
-  margin-bottom: 0.85rem;
-}
-
-[data-theme="editorial"] .inline-panel__bullets {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  color: #4a4037;
-}
-
-[data-theme="editorial"] .inline-panel__bullets li {
-  position: relative;
-  padding-inline-start: 1.15rem;
-}
-
-[data-theme="editorial"] .inline-panel__bullets li::before {
-  content: "—";
-  position: absolute;
-  inset-inline-start: 0;
-  color: #9a6332;
-}
-
-/* Section 7: Benefits */
-[data-theme="editorial"] .section--benefits {
-  background: #f7f3ec;
-  border-top: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .benefits__title {
-  color: #1f1b18;
-  text-align: center;
-}
-
-[data-theme="editorial"] .benefit-card {
-  background: #fffdf9;
-  border: 1px solid rgba(31, 27, 24, 0.14);
-  padding: 1.75rem 1.4rem;
-}
-
-[data-theme="editorial"] .benefit-card__num {
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 2rem;
-  color: #9a6332;
-  display: block;
-  margin-bottom: 0.5rem;
-}
-
-[data-theme="editorial"] .benefit-card__text {
-  font-family: 'Heebo', sans-serif;
-  font-weight: 600;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .benefits-cta {
-  padding-top: 2.5rem;
-  border-top: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .benefits-cta__btn {
-  background: #9a6332;
-  color: #fffdf9;
-  border-radius: 2px;
-}
-
-[data-theme="editorial"] .benefits-cta__btn:hover {
-  background: #1f1b18;
-}
-
-/* Section 8: Testimonials (2-Column Editorial Magazine Spread!) */
-[data-theme="editorial"] .section--testimonials {
-  background: #fffdf9;
-  border-top: 1px solid rgba(31, 27, 24, 0.14);
-}
-
-[data-theme="editorial"] .testimonials__controls,
-[data-theme="editorial"] .testimonials-dots,
-[data-theme="editorial"] .client-logos-rail {
-  display: none;
-}
-
-[data-theme="editorial"] .editorial-toggle-all {
-  display: inline-flex;
-  border-radius: 0;
-  border-color: #1f1b18;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .editorial-spread {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
-[data-theme="editorial"] .editorial-quote-card {
-  background: #f7f3ec;
-  border: 1px solid rgba(31, 27, 24, 0.13);
-  padding: clamp(1.5rem, 2.8vw, 2.15rem);
+  border-left: 1px solid rgba(31, 27, 24, 0.16);
+  padding: 2.2rem 1.8rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.25rem;
+  z-index: 950;
 }
 
-[data-theme="editorial"] .editorial-quote-card__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  font-family: 'Frank Ruhl Libre', serif;
-  font-size: 1.08rem;
-  line-height: 1.72;
-  color: #1f1b18;
-}
+.ed-sidebar__logo { height: 54px; width: auto; }
+.ed-sidebar__nav { display: flex; flex-direction: column; margin-block: 2rem; border-top: 1px solid rgba(31, 27, 24, 0.14); }
+.ed-sidebar__link { display: flex; align-items: baseline; gap: 0.9rem; padding: 1.05rem 0; border-bottom: 1px solid rgba(31, 27, 24, 0.14); font-family: 'Frank Ruhl Libre', serif; font-size: 1.24rem; font-weight: 500; color: #4a4037; transition: color 0.2s ease, transform 0.2s ease; }
+.ed-sidebar__idx { font-family: 'Heebo', sans-serif; font-size: 0.78rem; font-weight: 700; color: #9a6332; }
+.ed-sidebar__link:hover, .ed-sidebar__link.is-active { color: #1f1b18; font-weight: 700; transform: translateX(-5px); }
+.ed-sidebar__cta { display: block; text-align: center; padding: 0.85rem 1rem; background: #1f1b18; color: #f7f3ec; font-family: 'Heebo', sans-serif; font-weight: 600; font-size: 0.9rem; }
+.ed-sidebar__cta:hover { background: #9a6332; }
+.ed-sidebar__meta { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.82rem; color: #786a5c; }
 
-[data-theme="editorial"] .editorial-quote-card__meta {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(31, 27, 24, 0.14);
-}
+.ed-mobile-bar { display: none; }
 
-[data-theme="editorial"] .editorial-quote-card__title {
-  font-family: 'Heebo', sans-serif;
-  font-weight: 700;
-  font-size: 0.96rem;
-  color: #9a6332;
-}
+/* Main Content Area Shifted Left of Fixed Right Sidebar */
+.ed-shell { margin-right: 260px; min-height: 100vh; }
+.ed-wrap { width: min(100% - clamp(2rem, 6vw, 5.5rem), 1060px); margin-inline: auto; }
+.ed-section { padding-block: clamp(4rem, 7vw, 6.2rem); border-bottom: 1px solid rgba(31, 27, 24, 0.14); scroll-margin-top: 24px; }
+.ed-h2 { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: clamp(2rem, 1.45rem + 1.8vw, 2.95rem); line-height: 1.18; color: #1f1b18; }
+.ed-h2--light { color: #f7f3ec; }
 
-[data-theme="editorial"] .editorial-quote-card__sig {
-  font-family: 'Heebo', sans-serif;
-  font-size: 0.88rem;
-  color: #4a4037;
-  margin-top: 0.2rem;
-}
+/* Vertical Full-Width Magazine Cover Hero */
+.ed-hero { padding-top: clamp(4.8rem, 7vw, 6rem); padding-bottom: clamp(3.5rem, 6vw, 5rem); border-bottom: 1px solid #1f1b18; }
+.ed-cover-rule { padding-block: 1.8rem 2rem; border-top: 2px solid #1f1b18; border-bottom: 1px solid rgba(31, 27, 24, 0.25); }
+.ed-hero__title { font-family: 'Frank Ruhl Libre', serif; font-weight: 900; font-size: clamp(2.55rem, 1.65rem + 3.4vw, 4.45rem); line-height: 1.07; color: #1f1b18; }
+.ed-cover-strip { margin-top: 2.4rem; display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: clamp(1.8rem, 4vw, 3.6rem); align-items: end; }
+.ed-cover-portrait { background: #fffdf9; padding: 10px; border: 1px solid rgba(31, 27, 24, 0.18); box-shadow: 0 20px 44px rgba(31, 27, 24, 0.09); }
+.ed-cover-portrait img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 18%; filter: sepia(0.08) contrast(1.03); }
+.ed-cover-copy { padding-bottom: 0.75rem; border-inline-start: 1px solid rgba(154, 99, 50, 0.5); padding-inline-start: clamp(1.25rem, 3vw, 2.2rem); }
+.ed-hero__subtitle { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem); line-height: 1.48; color: #4a4037; max-width: 520px; }
+.ed-cover-actions { margin-top: 2rem; }
+.ed-btn-solid { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0.95rem 2rem; background: #1f1b18; color: #f7f3ec; font-family: 'Heebo', sans-serif; font-weight: 600; transition: background-color 0.2s ease; }
+.ed-btn-solid:hover { background: #9a6332; }
 
-/* Section 9: Deep Espresso Footer with Underline Inputs */
-[data-theme="editorial"] .site-footer {
-  background: #1f1b18;
-  color: #f7f3ec;
-}
+/* Why: Hairline Manifesto + 2-Column Newspaper Prose */
+.ed-why { background: #fffdf9; }
+.ed-manifesto { margin-top: 2.2rem; border-top: 1px solid #1f1b18; }
+.ed-manifesto__row { display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid rgba(31, 27, 24, 0.16); }
+.ed-manifesto__num { font-family: 'Frank Ruhl Libre', serif; font-size: 1.4rem; font-weight: 700; color: #9a6332; }
+.ed-manifesto__text { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem); color: #1f1b18; }
+.ed-newspaper { margin-top: 3rem; padding-top: 2.2rem; border-top: 1px solid rgba(31, 27, 24, 0.16); }
+.ed-newspaper__sub { font-family: 'Frank Ruhl Libre', serif; font-size: 1.8rem; color: #9a6332; margin-bottom: 1.4rem; }
+.ed-newspaper__cols { column-count: 2; column-gap: 3rem; color: #4a4037; }
+.ed-newspaper__cols p { margin-bottom: 1.1rem; break-inside: avoid; }
+.ed-pull-banner { margin-top: 2.8rem; padding: 2rem 0; border-top: 2px solid #1f1b18; border-bottom: 2px solid #1f1b18; text-align: center; }
+.ed-pull-banner h2 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem); color: #1f1b18; }
 
-[data-theme="editorial"] .logo-plate--footer {
-  background: #f7f3ec;
-  padding: 14px 22px;
-  border-radius: 2px;
-}
+/* Plan: Split Sticky Heading + Stacked Rows + 3x2 Dark Table */
+.ed-plan { background: #26201b; color: #f7f3ec; border-bottom: 0; }
+.ed-plan__split { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.ed-plan__aside { position: sticky; top: 48px; }
+.ed-plan__rows { border-top: 1px solid rgba(247, 243, 236, 0.25); }
+.ed-plan__row { display: grid; grid-template-columns: 50px 36px minmax(0, 1fr); gap: 1rem; align-items: center; padding-block: 1.5rem; border-bottom: 1px solid rgba(247, 243, 236, 0.16); }
+.ed-plan__num { font-family: 'Frank Ruhl Libre', serif; font-size: 1.4rem; color: #d6a46d; }
+.ed-plan__icon { color: rgba(247, 243, 236, 0.75); display: grid; place-items: center; }
+.ed-plan__row h3 { font-family: 'Heebo', sans-serif; font-weight: 500; font-size: 1.12rem; }
+.ed-outcomes-table { margin-top: 3.5rem; padding-top: 2.8rem; border-top: 1px solid rgba(247, 243, 236, 0.25); }
+.ed-outcomes-table__title { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.45rem, 1.2rem + 0.8vw, 2rem); margin-bottom: 2rem; color: #d6a46d; }
+.ed-outcomes-table__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(247, 243, 236, 0.16); border-right: 1px solid rgba(247, 243, 236, 0.16); }
+.ed-outcomes-table__grid li { display: flex; gap: 0.75rem; padding: 1.4rem; border-bottom: 1px solid rgba(247, 243, 236, 0.16); border-left: 1px solid rgba(247, 243, 236, 0.16); }
+.ed-outcome-check { color: #d6a46d; flex-shrink: 0; margin-top: 2px; }
+.ed-outcomes-table__grid h3 { font-family: 'Heebo', sans-serif; font-weight: 400; font-size: 0.98rem; line-height: 1.5; }
 
-[data-theme="editorial"] .footer-contact-link__icon {
-  color: #d6a46d;
-}
+/* About: Reversed Sticky Photo RIGHT, Flowing Bio LEFT */
+.ed-about { background: #f7f3ec; }
+.ed-about__grid { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.ed-about__figure { position: sticky; top: 38px; padding: 10px; background: #fffdf9; border: 1px solid rgba(31, 27, 24, 0.16); }
+.ed-about__figure img { filter: sepia(0.08); }
+.ed-about__copy { display: flex; flex-direction: column; gap: 1rem; color: #4a4037; }
+.ed-about__intro { font-family: 'Frank Ruhl Libre', serif; font-size: 1.28rem; color: #1f1b18; }
+.ed-about__quote { margin-top: 2.5rem; padding: 2rem clamp(1.5rem, 4vw, 3rem); background: #fffdf9; border-inline-start: 3px solid #9a6332; font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); line-height: 1.58; color: #1f1b18; }
+.ed-about__cta { margin-top: 2rem; display: flex; align-items: center; justify-content: space-between; padding: 1.45rem 2rem; background: #1f1b18; color: #f7f3ec; font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.12rem, 1rem + 0.45vw, 1.42rem); }
+.ed-about__cta:hover { background: #9a6332; }
 
-[data-theme="editorial"] .social-btn {
-  border: 1px solid rgba(247, 243, 236, 0.28);
-  color: #f7f3ec;
-}
+/* Audience: Horizontal Typographic Directory Strip */
+.ed-audience { background: #efe9de; padding-block: 3.5rem; border-bottom: 1px solid rgba(31, 27, 24, 0.16); }
+.ed-audience__title { font-family: 'Heebo', sans-serif; font-weight: 700; font-size: 1rem; color: #9a6332; margin-bottom: 1.4rem; }
+.ed-audience__strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #1f1b18; }
+.ed-audience__strip li { padding: 1.4rem 1.2rem; border-left: 1px solid rgba(31, 27, 24, 0.18); display: flex; flex-direction: column; gap: 0.6rem; font-family: 'Frank Ruhl Libre', serif; font-size: 1.18rem; font-weight: 700; }
+.ed-audience__strip li:last-child { border-left: 0; }
+.ed-audience__idx { font-family: 'Heebo', sans-serif; font-size: 0.8rem; color: #9a6332; }
 
-[data-theme="editorial"] .social-btn:hover {
-  background: #9a6332;
-  border-color: #9a6332;
-}
+/* Services: Inline Expandable Accordion Dossiers */
+.ed-services { background: #fffdf9; }
+.ed-dossier-list { margin-top: 2.2rem; border-top: 1px solid #1f1b18; }
+.ed-dossier { border-bottom: 1px solid rgba(31, 27, 24, 0.18); padding-block: 1.8rem; }
+.ed-dossier__row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+.ed-dossier__thumb { padding: 5px; background: #f7f3ec; border: 1px solid rgba(31, 27, 24, 0.14); }
+.ed-dossier__thumb img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.ed-dossier__num { font-family: 'Frank Ruhl Libre', serif; font-size: 1.15rem; font-weight: 700; color: #9a6332; }
+.ed-dossier__info h3 { margin-top: 0.2rem; font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.38rem, 1.15rem + 0.6vw, 1.8rem); color: #1f1b18; line-height: 1.28; }
+.ed-dossier__sub { margin-top: 0.5rem; color: #4a4037; }
+.ed-dossier__btn { margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.7rem; font-family: 'Heebo', sans-serif; font-weight: 600; color: #9a6332; border-bottom: 1px solid #9a6332; padding-bottom: 2px; }
+.ed-dossier__plus { font-size: 1.25rem; line-height: 1; }
+.ed-dossier__body { margin-top: 1.5rem; padding: 1.5rem 1.8rem; background: #f7f3ec; border-inline-start: 2px solid #9a6332; }
+.ed-dossier__heading { font-family: 'Frank Ruhl Libre', serif; font-weight: 700; font-size: 1.12rem; margin-bottom: 0.85rem; }
+.ed-dossier__body ul { display: flex; flex-direction: column; gap: 0.55rem; color: #4a4037; }
+.ed-dossier__body li { position: relative; padding-inline-start: 1.2rem; }
+.ed-dossier__body li::before { content: "—"; position: absolute; inset-inline-start: 0; color: #9a6332; }
 
-[data-theme="editorial"] .footer-form-card {
-  border: 1px solid rgba(247, 243, 236, 0.2);
-  padding: clamp(1.8rem, 3.8vw, 2.75rem);
-  background: rgba(255, 253, 249, 0.03);
-}
+/* Benefits: Asymmetric Split + Boxed Espresso CTA */
+.ed-benefits { background: #f7f3ec; }
+.ed-benefits__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.ed-benefits__rows ul { margin-top: 1.8rem; border-top: 1px solid rgba(31, 27, 24, 0.2); }
+.ed-benefits__rows li { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: baseline; padding-block: 1.1rem; border-bottom: 1px solid rgba(31, 27, 24, 0.16); }
+.ed-benefits__rows li span { font-family: 'Frank Ruhl Libre', serif; color: #9a6332; font-weight: 700; font-size: 1.2rem; }
+.ed-benefits__rows li h3 { font-family: 'Heebo', sans-serif; font-weight: 600; font-size: 1.08rem; }
+.ed-benefits__box { background: #1f1b18; color: #f7f3ec; padding: clamp(2rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1rem; }
+.ed-benefits__box h2 { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); line-height: 1.25; }
+.ed-btn-bronze { margin-top: 0.8rem; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.85rem 1.7rem; background: #9a6332; color: #fffdf9; font-family: 'Heebo', sans-serif; font-weight: 600; }
+.ed-btn-bronze:hover { background: #b8773f; }
 
-[data-theme="editorial"] .form-label {
-  color: rgba(247, 243, 236, 0.82);
-  font-family: 'Heebo', sans-serif;
-}
+/* Testimonials: 2-Column Magazine Spread */
+.ed-testimonials { background: #fffdf9; border-bottom: 0; }
+.ed-test-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.2rem; }
+.ed-toggle-btn { padding: 0.65rem 1.4rem; border: 1px solid #1f1b18; font-family: 'Heebo', sans-serif; font-weight: 600; color: #1f1b18; }
+.ed-toggle-btn:hover { background: #1f1b18; color: #fffdf9; }
+.ed-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.ed-quote-card { background: #f7f3ec; border: 1px solid rgba(31, 27, 24, 0.14); padding: 1.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.3rem; }
+.ed-quote-card__body { display: flex; flex-direction: column; gap: 0.7rem; font-family: 'Frank Ruhl Libre', serif; font-size: 1.08rem; line-height: 1.72; color: #1f1b18; }
+.ed-quote-card__meta { display: flex; align-items: center; gap: 0.9rem; padding-top: 1rem; border-top: 1px solid rgba(31, 27, 24, 0.14); }
+.ed-quote-card__meta h3 { font-family: 'Heebo', sans-serif; font-weight: 700; font-size: 0.96rem; color: #9a6332; }
+.ed-quote-card__meta p { font-size: 0.85rem; color: #4a4037; }
 
-[data-theme="editorial"] .form-input {
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid rgba(247, 243, 236, 0.36);
-  border-radius: 0;
-  padding-inline: 0;
-  color: #f7f3ec;
-}
+/* Footer: Centered Single-Column Salon + Horizontal Bottom Bar */
+.ed-footer { background: #1f1b18; color: #f7f3ec; }
+.ed-footer__salon { max-width: 680px; padding-block: clamp(4rem, 6.5vw, 5.5rem); text-align: center; }
+.ed-footer__title { font-family: 'Frank Ruhl Libre', serif; font-size: clamp(1.65rem, 1.3rem + 1vw, 2.3rem); margin-bottom: 2.2rem; }
+.ed-footer .form-field { text-align: right; }
+.ed-footer .form-label { color: rgba(247, 243, 236, 0.8); }
+.ed-footer .form-input { background: transparent; border: 0; border-bottom: 1px solid rgba(247, 243, 236, 0.35); border-radius: 0; padding-inline: 0; color: #f7f3ec; }
+.ed-footer .form-input:focus { outline: none; border-bottom-color: #d6a46d; }
+.ed-footer .form-submit-btn { border-radius: 0; background: #9a6332; color: #fffdf9; margin-top: 0.5rem; }
+.ed-footer .form-success { background: rgba(247, 243, 236, 0.08); border: 1px solid rgba(214, 164, 109, 0.45); color: #f7f3ec; text-align: right; }
+.ed-footer .btn--handoff { background: #d6a46d; color: #1f1b18; border-radius: 0; }
+.ed-footer .btn--handoff-outline { border: 1px solid #d6a46d; color: #f7f3ec; border-radius: 0; }
+.ed-footer__bar { border-top: 1px solid rgba(247, 243, 236, 0.16); padding-block: 1.6rem; }
+.ed-footer__bar-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.2rem; }
+.ed-footer .logo-plate--footer { background: #f7f3ec; padding: 8px 14px; }
+.ed-footer__logo { height: 38px; width: auto; }
+.ed-footer__links { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: 0.94rem; }
+.ed-footer .social-bar { margin-top: 0; }
+.ed-footer .social-btn { border: 1px solid rgba(247, 243, 236, 0.28); color: #f7f3ec; width: 38px; height: 38px; }
+.ed-footer .social-btn:hover { background: #9a6332; border-color: #9a6332; }
 
-[data-theme="editorial"] .form-input:focus {
-  outline: none;
-  border-bottom-color: #d6a46d;
-}
-
-[data-theme="editorial"] .form-submit-btn {
-  border-radius: 2px;
-  background: #9a6332;
-  color: #fffdf9;
-}
-
-[data-theme="editorial"] .form-submit-btn:hover {
-  background: #b5773f;
-}
-
-[data-theme="editorial"] .form-success {
-  background: rgba(247, 243, 236, 0.08);
-  border: 1px solid rgba(214, 164, 109, 0.45);
-  color: #f7f3ec;
-}
-
-[data-theme="editorial"] .btn--handoff {
-  background: #d6a46d;
-  color: #1f1b18;
-}
-
-[data-theme="editorial"] .btn--handoff-outline {
-  border: 1px solid #d6a46d;
-  color: #f7f3ec;
-}
-
-@media (max-width: 860px) {
-  [data-theme="editorial"] .service-card,
-  [data-theme="editorial"] .editorial-spread {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 1020px) {
+  .ed-sidebar { display: none; }
+  .ed-shell { margin-right: 0; }
+  .ed-mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem 0.7rem 144px;
+    background: rgba(247, 243, 236, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(31, 27, 24, 0.16);
   }
+  .ed-mobile-bar__brand img { height: 36px; width: auto; }
+  .ed-mobile-bar .nav-trigger { display: inline-flex; border: 1px solid rgba(31, 27, 24, 0.24); color: #1f1b18; border-radius: 0; }
+  .ed-hero { padding-top: 2.2rem; }
+  .ed-plan__split, .ed-about__grid, .ed-benefits__grid { grid-template-columns: minmax(0, 1fr); }
+  .ed-plan__aside, .ed-about__figure { position: static; }
+  .ed-outcomes-table__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ed-audience__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .ed-cover-strip, .ed-dossier__row, .ed-spread, .ed-outcomes-table__grid, .ed-audience__strip { grid-template-columns: minmax(0, 1fr); }
+  .ed-newspaper__cols { column-count: 1; }
+  .ed-cover-copy { border-inline-start: 0; padding-inline-start: 0; }
 }
